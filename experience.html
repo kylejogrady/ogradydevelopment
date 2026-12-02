@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The O'Grady Experience | Start a Conversation — O'Grady Development Co.</title>
+  <meta name="description" content="How buying an O'Grady home works: start with a 20-minute conversation, explore curated opportunities, make it yours from our curated selections, and watch it come together. Start a conversation with Kyle O'Grady.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #faf9f7; --warm: #f0ede8; --dark: #1a1a1a; --footer-bg: #111010;
+      --gold: #b8a88a; --gold-lt: #cfc0a6; --text: #6b6b6b;
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body: 'Montserrat', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--display); color: var(--dark); background: var(--bg); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ─── HEADER ──────────────────────────────────── */
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; height: 72px; background: rgba(250,249,247,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .logo { display: flex; align-items: center; }
+    .logo-img { height: 44px; width: auto; }
+    .nav { display: flex; align-items: center; gap: 40px; }
+    .nav-link { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dark); position: relative; padding-bottom: 3px; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.45s var(--ease); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-cta { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(184,168,138,0.5); padding: 10px 24px; transition: all 0.4s var(--ease); }
+    .nav-cta:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; z-index: 1001; }
+    .mobile-toggle span { display: block; width: 22px; height: 1.5px; background: var(--dark); margin-bottom: 6px; transition: all 0.35s ease; }
+    .mobile-toggle span:last-child { margin-bottom: 0; }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--display); font-size: 36px; font-weight: 300; letter-spacing: 1px; }
+
+    /* ─── HERO — FULL SCREEN BLURRED ─────────────── */
+    /* Blurred background layer */
+    /* Blurred image placeholder — swap with real photo when available */
+
+    /* Blurred details teaser */
+
+    /* "Details Revealed Soon" blur overlay on the stats */
+    .hero-details-blur span {
+      font-family: var(--body); font-size: 8.5px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(184,168,138,0.4);
+      padding: 8px 20px; background: rgba(15,12,10,0.5);
+    }
+
+    .btn { display: inline-block; font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 17px 44px; border: 1px solid; transition: all 0.5s var(--ease); background: transparent; cursor: pointer; }
+    .btn-white { border-color: rgba(255,255,255,0.7); color: #fff; }
+    .btn-white:hover { background: #fff; color: var(--dark); }
+    .btn-ghost { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.5); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+    .btn-dark { border-color: var(--dark); color: var(--dark); }
+    .btn-dark:hover { background: var(--dark); color: var(--bg); }
+    .btn-gold { border-color: var(--gold); color: var(--gold); }
+    .btn-gold:hover { background: var(--gold); color: #fff; }
+
+    /* Scroll hint */
+    .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .scroll-hint-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .scroll-hint-label { font-family: var(--body); font-size: 7.5px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+
+    /* ─── WHAT WE KNOW SECTION ────────────────────── */
+    .known-section { padding: 100px 0; background: var(--bg); }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 64px; }
+    .t-label { font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+    .t-lg { font-family: var(--display); font-size: clamp(34px, 4.5vw, 58px); font-weight: 300; line-height: 1.15; }
+    .t-body { font-family: var(--body); font-size: 13.5px; font-weight: 300; line-height: 2.1; color: var(--text); }
+    .rule { width: 48px; height: 1px; background: var(--gold); }
+
+    .known-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(0,0,0,0.06); margin-top: 56px; }
+    .known-cell {
+      background: var(--bg); padding: 52px 48px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background 0.4s;
+    }
+    .known-cell:hover { background: var(--warm); }
+    .known-cell-icon { width: 40px; height: 40px; border: 1px solid rgba(184,168,138,0.4); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+    .known-cell-icon svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .known-cell-title { font-family: var(--display); font-size: 26px; font-weight: 400; color: var(--dark); }
+    .known-cell-desc { font-family: var(--body); font-size: 12.5px; font-weight: 300; color: var(--text); line-height: 1.9; }
+
+    /* ─── INTEREST FORM SECTION ───────────────────── */
+    .interest-section {
+      background: var(--dark);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .interest-left {
+      padding: 96px 72px;
+      display: flex; flex-direction: column; gap: 32px;
+      position: relative; overflow: hidden;
+    }
+    .interest-left-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 28px; }
+    .interest-bullets { display: flex; flex-direction: column; gap: 0; }
+    .interest-bullet { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .interest-bullet:last-child { border-bottom: none; }
+    .interest-bullet-num { font-family: var(--display); font-size: 28px; font-weight: 300; color: rgba(184,168,138,0.25); flex-shrink: 0; width: 28px; line-height: 1; }
+    .interest-bullet-title { font-family: var(--display); font-size: 18px; font-weight: 400; color: #fff; margin-bottom: 4px; }
+    .interest-bullet-desc { font-family: var(--body); font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.85; }
+
+    .interest-right {
+      background: var(--warm);
+      padding: 96px 72px;
+      display: flex; flex-direction: column; gap: 32px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-label { font-family: var(--body); font-size: 8px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dark); }
+    .form-input, .form-select, .form-textarea { width: 100%; font-family: var(--body); font-size: 13px; font-weight: 300; color: var(--dark); background: #fff; border: 1px solid rgba(0,0,0,0.12); padding: 13px 16px; outline: none; transition: border-color 0.3s; border-radius: 0; -webkit-appearance: none; appearance: none; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(0,0,0,0.25); }
+    .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b8a88a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; cursor: pointer; }
+    .form-textarea { min-height: 90px; resize: vertical; }
+    .form-submit { width: 100%; font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 17px; background: var(--dark); color: #fff; border: 1px solid var(--dark); cursor: pointer; transition: all 0.4s var(--ease); margin-top: 4px; }
+    .form-submit:hover { background: transparent; color: var(--dark); }
+    .form-note { font-family: var(--body); font-size: 10px; font-weight: 300; color: rgba(0,0,0,0.35); text-align: center; margin-top: 12px; }
+    .form-success { display: none; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 40px 0; }
+    .form-success.show { display: flex; }
+    .form-success-check { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+    .form-success-check svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+    /* ─── OTHER COMMUNITIES ───────────────────────── */
+    .other-section { background: var(--bg); padding: 96px 0; }
+    .other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .other-card { background: var(--warm); overflow: hidden; display: flex; flex-direction: column; transition: background 0.4s; }
+    .other-card:hover { background: #e5e0d9; }
+    .other-card-img { overflow: hidden; aspect-ratio: 3/2; }
+    .other-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .other-card:hover .other-card-img img { transform: scale(1.05); }
+    .other-card-body { padding: 24px 28px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .other-card-community { font-family: var(--body); font-size: 8.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+    .other-card-name { font-family: var(--display); font-size: 24px; font-weight: 400; }
+    .other-card-footer { padding: 12px 28px 24px; }
+    .other-more { font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px; transition: gap 0.3s; }
+    .other-card:hover .other-more { gap: 12px; }
+    .other-more::after { content: '→'; }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    .footer { background: var(--footer-bg); padding: 88px 0 0; }
+    .footer-main { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 64px; padding-bottom: 72px; }
+    .footer-logo-img { height: 52px; width: auto; margin-bottom: 20px; margin-left: -4px; }
+    .footer-address { font-family: var(--body); font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); line-height: 1.9; }
+    .footer-tagline { font-family: var(--display); font-size: 15px; font-weight: 300; font-style: italic; color: rgba(255,255,255,0.15); margin-top: 28px; }
+    .footer-col-title { font-family: var(--body); font-size: 8.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 24px; }
+    .footer-link { display: block; font-family: var(--body); font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,0.42); margin-bottom: 13px; transition: color 0.3s; }
+    .footer-link:hover { color: rgba(255,255,255,0.75); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 28px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-family: var(--body); font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.18); }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .fade-up.in { opacity: 1; transform: none; }
+    .h-anim { opacity: 0; animation: hFade 1s var(--ease) both; }
+    .h-d1 { animation-delay: 0.2s; } .h-d2 { animation-delay: 0.4s; } .h-d3 { animation-delay: 0.6s; } .h-d4 { animation-delay: 0.8s; } .h-d5 { animation-delay: 1.0s; }
+    @keyframes hFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 1100px) {
+      .known-grid { grid-template-columns: 1fr; }
+      .interest-section { grid-template-columns: 1fr; }
+      .interest-left { padding: 72px 48px; }
+      .interest-right { padding: 72px 48px; }
+      .other-grid { grid-template-columns: 1fr 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-toggle { display: block; }
+      .header { padding: 0 20px; height: 60px; }
+      .logo-img { height: 36px; }
+      .wrap { padding: 0 20px; }
+            .btn { width: 100%; text-align: center; }
+      .known-section { padding: 72px 0; }
+      .known-cell { padding: 36px 24px; }
+      .interest-left { padding: 56px 20px; }
+      .interest-right { padding: 56px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .other-grid { grid-template-columns: 1fr; }
+      .other-section { padding: 64px 0; }
+      .footer-main { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── SPLIT HERO ──────────────────────────────────── */
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; height: 100vh; min-height: 640px; }
+    .hero-img { position: relative; overflow: hidden; padding-top: 72px; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; animation: heroZoom 14s ease forwards; transform: scale(1.04); }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero-panel { background: var(--warm); display: flex; flex-direction: column; justify-content: center; padding: 96px 56px 56px; gap: 0; }
+    .hero-eyebrow { font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    .hero-name { font-family: var(--display); font-size: clamp(44px, 5vw, 76px); font-weight: 300; color: var(--dark); line-height: 1.0; margin-bottom: 20px; }
+    .hero-name em { font-style: italic; color: var(--gold); }
+    .hero-rule { width: 40px; height: 1px; background: var(--gold); margin-bottom: 20px; }
+    .hero-desc { font-family: var(--body); font-size: 13px; font-weight: 300; color: var(--text); line-height: 2.1; margin-bottom: 28px; max-width: 360px; }
+    .hero-stats { display: flex; gap: 0; margin-bottom: 32px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.08); flex-wrap: wrap; }
+    .hero-stat { display: flex; flex-direction: column; gap: 5px; padding-right: 24px; border-right: 1px solid rgba(0,0,0,0.08); margin-right: 24px; margin-bottom: 12px; }
+    .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .hero-stat-val { font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--dark); }
+    .hero-stat-lbl { font-family: var(--body); font-size: 8px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,0.35); }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; height: auto; min-height: unset; }
+      .hero-img { height: 60vw; min-height: 280px; max-height: 460px; padding-top: 60px; }
+      .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-panel { padding: 36px 28px 52px; justify-content: flex-start; }
+      .hero-name { font-size: clamp(38px, 10vw, 58px); }
+      .hero-desc { max-width: 100%; font-size: 13px; }
+      .hero-stats { gap: 0; }
+      .hero-stat { padding-right: 18px; margin-right: 18px; }
+      .hero-stat-val { font-size: 17px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-img { height: 55vw; min-height: 220px; padding-top: 60px; }
+      .hero-panel { padding: 28px 20px 44px; }
+      .hero-name { font-size: clamp(34px, 11vw, 48px); }
+      .hero-eyebrow { font-size: 8px; letter-spacing: 3px; }
+      .hero-stat-val { font-size: 15px; }
+      .hero-stat { padding-right: 14px; margin-right: 14px; }
+    }
+  
+    /* ── Footer email capture (low-friction lead magnet) ── */
+    .footer-signup { display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; padding:0 0 40px; margin-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.08); position:relative; }
+    .footer-signup-title { font-family:var(--display,'Cormorant Garamond',serif); font-size:clamp(22px,2.4vw,30px); font-weight:300; color:#fff; line-height:1.1; }
+    .footer-signup-sub { font-family:var(--body,'Montserrat',sans-serif); font-size:13px; font-weight:300; color:rgba(255,255,255,0.5); margin-top:10px; max-width:440px; line-height:1.7; }
+    .footer-signup-form { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .footer-signup-form input[type=email] { font-family:var(--body,'Montserrat',sans-serif); font-size:13px; padding:14px 18px; min-width:260px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; outline:none; }
+    .footer-signup-form input[type=email]:focus { border-color:var(--gold,#b8a88a); }
+    .footer-signup-form input[type=email]::placeholder { color:rgba(255,255,255,0.35); }
+    .footer-signup-form button { font-family:var(--body,'Montserrat',sans-serif); font-size:10px; font-weight:500; letter-spacing:2px; text-transform:uppercase; padding:15px 30px; background:var(--gold,#b8a88a); color:#1a1a1a; border:none; cursor:pointer; transition:opacity .25s; }
+    .footer-signup-form button:hover { opacity:.85; }
+    .footer-signup-msg { font-family:var(--body,'Montserrat',sans-serif); font-size:12px; color:var(--gold-lt,#cfc0a6); flex-basis:100%; }
+    .footer-signup .og-hp { position:absolute; left:-9999px; top:-9999px; }
+    @media(max-width:768px){ .footer-signup-form { width:100%; } .footer-signup-form input[type=email]{ min-width:0; flex:1; } }
+</style>
+  <link rel="preload" as="image" href="images/experience/experience-hero-poster.jpg" fetchpriority="high">
+  <link rel="canonical" href="https://www.ogradydevelopment.com/experience.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The O'Grady Experience | Start a Conversation">
+  <meta property="og:description" content="Start with a 20-minute conversation, and we'll show you the O'Grady homes available at every stage and how they can fit you.">
+  <meta property="og:url" content="https://www.ogradydevelopment.com/experience.html">
+  <meta property="og:image" content="https://www.ogradydevelopment.com/images/experience/experience-hero-poster.jpg">
+  <meta name="robots" content="index, follow">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-85XKL1C940"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-85XKL1C940');
+  </script>
+  <style id="og-footer-picker-css">
+    .footer-signup { align-items:flex-start; }
+    .footer-signup-form { display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-width:340px; }
+    .footer-signup-form .email-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; }
+    .footer-signup-form .email-row input[type=email] { flex:1; }
+    .foot-pick-label { font-family:var(--body,'Montserrat',sans-serif); font-size:8px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:11px; }
+    .foot-pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .foot-pill { position:relative; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.03); cursor:pointer; user-select:none; transition:all .25s; }
+    .foot-pill:hover { border-color:rgba(184,168,138,0.6); }
+    .foot-pill input { position:absolute; opacity:0; width:0; height:0; }
+    .foot-pill .fp-dot { width:14px; height:14px; flex-shrink:0; border:1px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; transition:all .25s; }
+    .foot-pill .fp-dot svg { width:9px; height:9px; stroke:#1a1a1a; fill:none; stroke-width:2.6; opacity:0; }
+    .foot-pill .fp-name { font-family:var(--body,'Montserrat',sans-serif); font-size:11.5px; font-weight:400; color:rgba(255,255,255,0.75); letter-spacing:.3px; }
+    .foot-pill.on { border-color:var(--gold,#b8a88a); background:rgba(184,168,138,0.1); }
+    .foot-pill.on .fp-dot { background:var(--gold,#b8a88a); border-color:var(--gold,#b8a88a); }
+    .foot-pill.on .fp-dot svg { opacity:1; }
+    .foot-pill.on .fp-name { color:#fff; }
+    .foot-everything { display:inline-flex; align-items:center; gap:11px; padding:9px 14px; border:1px solid var(--gold,#b8a88a); background:transparent; cursor:pointer; user-select:none; }
+    .foot-everything .fe-name { font-family:var(--body,'Montserrat',sans-serif); font-size:11.5px; font-weight:600; letter-spacing:.5px; color:var(--gold,#b8a88a); text-transform:uppercase; }
+    .foot-everything input { position:absolute; opacity:0; width:0; height:0; }
+    .fe-switch { width:34px; height:18px; border-radius:10px; background:rgba(255,255,255,0.15); position:relative; transition:background .25s; flex-shrink:0; }
+    .fe-switch::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .25s; }
+    .foot-everything.on .fe-switch { background:var(--gold,#b8a88a); }
+    .foot-everything.on .fe-switch::after { transform:translateX(16px); }
+    @media(max-width:860px){ .footer-signup-form { width:100%; min-width:0; } }
+  </style>
+  <style id="og-nav-breakpoint">
+    /* Switch to the menu button below 1180px so the 7-link header never wraps (tablets, small laptops). */
+    @media (max-width: 1320px) { .header .nav { gap: 24px; } }
+    @media (max-width: 1180px) { .header .nav { display: none; } .header .mobile-toggle { display: block; } }
+  </style>
+
+<style id="experience">
+.x-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--dark); }
+.x-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; animation: heroZoom 14s ease forwards; transform: scale(1.04); }
+.x-hero-toggle { position: absolute; right: 24px; bottom: 24px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.3); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.x-hero-toggle .i-play { display: none; } .x-hero-toggle.paused .i-play { display: block; } .x-hero-toggle.paused .i-pause { display: none; }
+.x-hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,10,8,0.82) 0%, rgba(12,10,8,0.45) 45%, rgba(12,10,8,0.12) 75%, rgba(12,10,8,0) 100%); }
+.x-hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; padding: 140px 64px 96px; }
+.x-hero-title { font-family: var(--display); font-size: clamp(46px, 6.4vw, 96px); font-weight: 300; line-height: 1.0; color: #fff; margin: 4px 0 24px; }
+.x-hero-title em { font-style: italic; color: var(--gold-lt); }
+.x-hero-desc { font-family: var(--body); font-size: 14px; font-weight: 300; line-height: 2; color: rgba(255,255,255,0.78); max-width: 520px; margin-bottom: 34px; }
+.x-hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.x-hero-link { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+@media (max-width: 768px) { .x-hero-inner { padding: 120px 20px 64px; } .x-hero-actions { flex-direction: column; align-items: stretch; gap: 20px; } .x-hero-link { align-self: flex-start; } }
+.x-hero-panel .hero-desc { max-width: 420px; }
+.x-section { padding: 112px 0; }
+.x-section.warm { background: var(--warm); }
+.x-head { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.x-lede { font-family: var(--display); font-size: clamp(21px, 2vw, 26px); font-weight: 300; line-height: 1.6; color: var(--dark); }
+.x-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(0,0,0,0.07); margin-top: 64px; }
+.x-step { background: var(--bg); padding: 44px 32px 48px; display: flex; flex-direction: column; gap: 14px; }
+.x-section.warm .x-step { background: var(--warm); }
+.x-step-num { font-family: var(--display); font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; }
+.x-step-title { font-family: var(--display); font-size: 25px; font-weight: 400; line-height: 1.2; }
+.x-step-desc { font-family: var(--body); font-size: 12.5px; font-weight: 300; line-height: 1.95; color: var(--text); }
+.x-standard { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; }
+.x-standard-img { min-height: 560px; background-size: cover; background-position: center; }
+.x-standard-body { padding: 112px 72px; display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+.x-standard-body .t-lg { color: #fff; }
+.x-standard-body .t-body { color: rgba(255,255,255,0.6); max-width: 500px; }
+.x-promise { display: flex; flex-direction: column; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+.x-promise div { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-family: var(--body); font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.7; }
+.x-promise b { font-family: var(--body); font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); min-width: 112px; }
+.x-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.x-stage { border-top: 2px solid var(--gold); padding-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.x-stage-tag { font-family: var(--body); font-size: 8.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.x-stage-title { font-family: var(--display); font-size: 26px; font-weight: 400; }
+.x-note { font-family: var(--body); font-size: 12px; font-weight: 300; color: var(--text); line-height: 1.9; margin-top: 36px; max-width: 640px; }
+.x-consult { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+.x-cover { display: flex; flex-direction: column; margin-top: 28px; }
+.x-cover div { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.x-cover span { font-family: var(--display); font-size: 22px; font-style: italic; color: var(--gold); width: 26px; flex-shrink: 0; line-height: 1.2; }
+.x-cover p { font-family: var(--body); font-size: 12.5px; font-weight: 300; color: var(--text); line-height: 1.85; }
+.x-cover strong { display: block; font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--dark); margin-bottom: 2px; }
+.x-meet { margin-top: 32px; padding: 26px 28px; background: var(--warm); display: flex; flex-direction: column; gap: 8px; }
+.x-meet .t-label { font-size: 8.5px; }
+.x-meet p { font-family: var(--display); font-size: 21px; font-weight: 300; line-height: 1.5; }
+.x-book { background: var(--warm); padding: 56px 52px; }
+.x-book .form-select { cursor: pointer; }
+.x-price { font-family: var(--body); font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark); padding: 14px 16px; border: 1px solid rgba(184,168,138,0.5); background: #fff; margin: 22px 0 26px; }
+.x-price em { font-style: normal; color: var(--gold); }
+.x-faq { max-width: 860px; margin-top: 48px; border-top: 1px solid rgba(0,0,0,0.1); }
+.x-faq details { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 22px 0; }
+.x-faq summary { font-family: var(--display); font-size: 22px; font-weight: 400; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.x-faq summary::-webkit-details-marker { display: none; }
+.x-faq summary::after { content: '+'; color: var(--gold); font-family: var(--body); font-weight: 300; }
+.x-faq details[open] summary::after { content: '\2212'; }
+.x-faq p { font-family: var(--body); font-size: 13px; font-weight: 300; line-height: 2; color: var(--text); margin-top: 12px; max-width: 720px; }
+@media (max-width: 1100px) {
+  .x-steps { grid-template-columns: 1fr 1fr; }
+  .x-standard { grid-template-columns: 1fr; }
+  .x-standard-img { min-height: 360px; }
+  .x-standard-body { padding: 72px 48px; }
+  .x-consult { grid-template-columns: 1fr; gap: 56px; }
+}
+@media (max-width: 768px) {
+  .x-section { padding: 72px 0; }
+  .x-steps, .x-stages { grid-template-columns: 1fr; }
+  .x-standard-body { padding: 56px 20px; }
+  .x-book { padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Netlify form detection — hidden static forms -->
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" style="display:none;">
+        <input type="text" name="source">
+    <input type="text" name="first_name">
+    <input type="text" name="last_name">
+    <input type="email" name="email">
+    <input type="tel" name="phone">
+    <input type="text" name="interest">
+    <textarea name="message"></textarea>
+    <input type="text" name="how_heard">
+  </form>
+  <form name="sell-land" data-netlify="true" netlify-honeypot="bot-field" style="display:none;">
+        <input type="text" name="source">
+    <input type="text" name="first_name">
+    <input type="text" name="last_name">
+    <input type="email" name="email">
+    <input type="tel" name="phone">
+    <input type="text" name="property_address">
+    <input type="text" name="county">
+    <input type="text" name="acreage">
+    <input type="text" name="zoning">
+    <textarea name="notes"></textarea>
+  </form>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logos/Black Logo.png" alt="O'Grady Development Co." class="logo-img">
+    </a>
+    <nav class="nav">
+      <a href="for-sale.html" class="nav-link">Homes</a>
+      <a href="experience.html" class="nav-link active">The O&rsquo;Grady Experience</a>
+      <a href="our-work.html" class="nav-link">Our Work</a>
+      <a href="about.html" class="nav-link">Our Story</a>
+      <a href="#book" class="nav-cta">Start a Conversation</a>
+    </nav>
+    <button class="mobile-toggle" id="mob-toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mob-menu">
+    <a href="index.html">Home</a>
+    <a href="for-sale.html">Homes for Sale</a>
+    <a href="communities.html">Communities</a>
+    <a href="experience.html">The O&rsquo;Grady Experience</a>
+    <a href="our-work.html">Our Work</a>
+    <a href="about.html">Our Story</a>
+    <a href="sales-partners.html">Sales Partners</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+
+  <!-- ═══ HERO ══════════════════════════════════════ -->
+  <section class="x-hero">
+    <video class="x-hero-bg" id="x-hero-video" muted loop playsinline preload="none" poster="images/experience/experience-hero-poster.jpg" aria-label="A tour of an O'Grady Development home, outside and in"></video>
+    <button class="x-hero-toggle" id="x-hero-toggle" type="button" aria-label="Pause background video" hidden><svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+    <div class="x-hero-shade"></div>
+    <div class="x-hero-inner">
+      <div class="hero-eyebrow h-anim h-d1" style="color:var(--gold-lt);">The O&rsquo;Grady Experience</div>
+      <h1 class="x-hero-title h-anim h-d2">Let&rsquo;s talk about<br><em>what fits you.</em></h1>
+      <p class="x-hero-desc h-anim h-d3">From homes just getting started to homes nearly ready to move in, O&rsquo;Grady homes are at every stage. Start with a conversation, and we&rsquo;ll show you what we have and how it can fit you.</p>
+      <div class="x-hero-actions h-anim h-d4">
+        <a href="#book" class="btn btn-white">Start a Conversation</a>
+        <a href="#how" class="x-hero-link">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ══════════════════════════════ -->
+  <section class="x-section" id="how">
+    <div class="wrap">
+      <div class="x-head fade-up">
+        <span class="t-label">How It Works</span>
+        <h2 class="t-lg">Four Simple Steps<br>to Your O&rsquo;Grady Home.</h2>
+        <div class="rule"></div>
+        <p class="x-lede">Our family has been building homes in Michigan since 1989. Here&rsquo;s how we work with you, from the first conversation to the day you get your keys.</p>
+      </div>
+      <div class="x-steps">
+        <div class="x-step fade-up"><span class="x-step-num">01</span><div class="x-step-title">Start with a conversation</div><p class="x-step-desc">A relaxed, 20-minute call with Kyle O&rsquo;Grady and one of our Sales Partners. Tell us what you&rsquo;re picturing, and we&rsquo;ll show you what&rsquo;s possible.</p></div>
+        <div class="x-step fade-up delay-1"><span class="x-step-num">02</span><div class="x-step-title">Explore curated opportunities</div><p class="x-step-desc">We walk you through the homes, homesites, curated home plans and finishes available now and coming next, and recommend what fits what you&rsquo;ve told us.</p></div>
+        <div class="x-step fade-up delay-2"><span class="x-step-num">03</span><div class="x-step-title">Make it yours</div><p class="x-step-desc">With our guidance, personalize your home from selections we&rsquo;ve already chosen for their quality and beauty.</p></div>
+        <div class="x-step fade-up delay-3"><span class="x-step-num">04</span><div class="x-step-title">Watch it come together</div><p class="x-step-desc">We keep you updated and welcome you on site as your home is built, all the way through move-in day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE O'GRADY STANDARD ══════════════════════ -->
+  <section class="x-standard" id="standard">
+    <div class="x-standard-img" style="background-image:url('images/communities/victoria-farms/model-home/gallery/vf-model-photo-11.jpg')" role="img" aria-label="Kitchen island in the Victoria Farms model home"></div>
+    <div class="x-standard-body">
+      <span class="t-label fade-up">The O&rsquo;Grady Standard</span>
+      <h2 class="t-lg fade-up delay-1">One Standard.<br>Built Into Every Home.</h2>
+      <div class="rule"></div>
+      <p class="t-body fade-up delay-2">Every O&rsquo;Grady home is built to the same standard of quality, and it&rsquo;s included in the price. You make your home your own within that standard. You can upgrade above it, but we never build below it.</p>
+      <div class="x-promise fade-up delay-2">
+        <div><b>Included</b><span>Our standard of quality comes with every home. It isn&rsquo;t an upgrade package.</span></div>
+        <div><b>Curated</b><span>You personalize from selections we&rsquo;ve already vetted, not an endless catalog.</span></div>
+        <div><b>Consistent</b><span>Every home in the neighborhood is built to the same level, which protects the value of yours.</span></div>
+      </div>
+      <p class="t-body fade-up delay-3">The best way to understand it is to see it. Tour our model home and we&rsquo;ll walk you through it in person.</p>
+    </div>
+  </section>
+
+  <!-- ═══ WHAT YOU CAN PERSONALIZE ══════════════════ -->
+  <section class="x-section">
+    <div class="wrap">
+      <div class="x-head fade-up">
+        <span class="t-label">Personalizing Your Home</span>
+        <h2 class="t-lg">Every Stage Is<br>an Opportunity.</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="x-stages">
+        <div class="x-stage fade-up"><span class="x-stage-tag">Coming Soon</span><div class="x-stage-title">Homes getting started</div><p class="t-body">The widest choice: we guide you through the homesite, home plan and selections that fit you best.</p></div>
+        <div class="x-stage fade-up delay-1"><span class="x-stage-tag">Underway</span><div class="x-stage-title">Homes under construction</div><p class="t-body">Move in sooner, and still personalize the selections that haven&rsquo;t been installed yet. We&rsquo;ll tell you where each home is in the build.</p></div>
+        <div class="x-stage fade-up delay-2"><span class="x-stage-tag">Move-In Ready</span><div class="x-stage-title">Finished homes</div><p class="t-body">Every detail is done and every finish chosen. Walk through it and move in on your timeline.</p></div>
+      </div>
+      <p class="x-note fade-up">O&rsquo;Grady Development builds from our own home designs and does not build custom homes at this time. Have something specific in mind? Bring it to our conversation and we&rsquo;ll talk it through.</p>
+    </div>
+  </section>
+
+  <!-- ═══ CONSULTATION + BOOKING ════════════════════ -->
+  <section class="x-section warm" id="book">
+    <div class="wrap x-consult">
+      <div class="fade-up">
+        <span class="t-label">Your Conversation</span>
+        <h2 class="t-lg" style="margin-top:18px;">20 Minutes.<br>No Pressure.</h2>
+        <div class="rule" style="margin-top:22px;"></div>
+        <p class="t-body" style="margin-top:22px;max-width:480px;">It&rsquo;s a conversation, not a sales pitch. Here&rsquo;s what we&rsquo;ll cover:</p>
+        <div class="x-cover">
+          <div><span>i.</span><p><strong>What you&rsquo;re picturing</strong>The home, the setting and the timing that fit your life.</p></div>
+          <div><span>ii.</span><p><strong>What&rsquo;s available</strong>Homes at every stage, from move-in ready to just getting started, and the communities they&rsquo;re in.</p></div>
+          <div><span>iii.</span><p><strong>How it works with us</strong>The O&rsquo;Grady Standard, selections, and what to expect along the way.</p></div>
+          <div><span>iv.</span><p><strong>A clear next step</strong>A homesite walk, a model home tour or a design meeting, if it&rsquo;s a fit.</p></div>
+        </div>
+        <div class="x-meet">
+          <span class="t-label">Who You&rsquo;ll Meet</span>
+          <p>Kyle O&rsquo;Grady, of the O&rsquo;Grady family, and one of our Sales Partners. If an O&rsquo;Grady home isn&rsquo;t the right fit, our Sales Partner can still help you find the home that is.</p>
+        </div>
+      </div>
+
+      <div class="x-book fade-up delay-1">
+        <span class="t-label">Start a Conversation</span>
+        <h3 class="t-lg" style="font-size:clamp(28px,3vw,38px);margin-top:12px;">Tell us a little<br>about yourself.</h3>
+        <div class="x-price">O&rsquo;Grady homes start in the <em>high $900Ks</em></div>
+        <form id="consult-form" name="consultation-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="consultation-request">
+          <input type="hidden" name="source" value="Website - O'Grady Experience Page">
+          <p style="display:none;"><input name="bot-field"></p>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="cx-first">First Name</label><input class="form-input" id="cx-first" name="first_name" required autocomplete="given-name"></div>
+            <div class="form-group"><label class="form-label" for="cx-last">Last Name</label><input class="form-input" id="cx-last" name="last_name" required autocomplete="family-name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="cx-email">Email</label><input class="form-input" type="email" id="cx-email" name="email" required autocomplete="email"></div>
+            <div class="form-group"><label class="form-label" for="cx-phone">Phone</label><input class="form-input" type="tel" id="cx-phone" name="phone" required autocomplete="tel"></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="cx-community">Which community interests you?</label>
+            <select class="form-select" id="cx-community" name="community" required><option value="">Choose one</option><option>Victoria Farms</option><option>Westacres</option><option>Brook Valley</option><option>Peninsula Shores</option><option>Not sure yet</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="cx-timeline">When are you hoping to move?</label>
+              <select class="form-select" id="cx-timeline" name="timeline" required><option value="">Choose one</option><option>Within 6 months</option><option>6 to 12 months</option><option>12 to 24 months</option><option>Just exploring</option></select></div>
+            <div class="form-group"><label class="form-label" for="cx-range">Price range you&rsquo;re considering</label>
+              <select class="form-select" id="cx-range" name="price_range" required><option value="">Choose one</option><option>Under $750K</option><option>$750K to $1M</option><option>$1M to $1.5M</option><option>$1.5M to $2M</option><option>$2M+</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="cx-purchase">How do you plan to purchase?</label>
+              <select class="form-select" id="cx-purchase" name="purchase_method" required><option value="">Choose one</option><option>Cash</option><option>Pre-approved for a mortgage</option><option>Need to sell a current home first</option><option>Still exploring financing</option></select></div>
+            <div class="form-group"><label class="form-label" for="cx-other">Also looking at other homes?</label>
+              <select class="form-select" id="cx-other" name="other_homes"><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="cx-times">Best days and times for a call</label><input class="form-input" id="cx-times" name="preferred_times" placeholder="e.g. Weekday evenings, Saturday morning"></div>
+          <div class="form-group"><label class="form-label" for="cx-msg">Anything we should know? <span style="opacity:.5;font-weight:400;">(optional)</span></label><textarea class="form-textarea" id="cx-msg" name="message" placeholder="What you're picturing, questions you have..."></textarea></div>
+          <button type="submit" class="form-submit">Start the Conversation</button>
+          <p class="form-note">We&rsquo;ll confirm a time within one business day.</p>
+        </form>
+        <div class="form-success" id="consult-success">
+          <div class="form-success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3 class="t-lg" style="font-size:34px;">Thank you.</h3>
+          <p class="t-body" style="max-width:360px;">We&rsquo;ll be in touch within one business day to confirm a time. We look forward to meeting you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ QUESTIONS ═════════════════════════════════ -->
+  <section class="x-section">
+    <div class="wrap">
+      <div class="x-head fade-up">
+        <span class="t-label">Good Questions</span>
+        <h2 class="t-lg">Before You Book.</h2>
+      </div>
+      <div class="x-faq fade-up">
+        <details><summary>Do I need to be ready to buy to start a conversation?</summary><p>No. Many people book to learn how buying an O&rsquo;Grady home works and what&rsquo;s coming next. We&rsquo;ll give you an honest picture so you can decide on your own timeline.</p></details>
+        <details><summary>Do you build custom homes?</summary><p>Not at this time. We build from our own home designs, and you personalize your home from our curated selections. If you have something specific in mind, bring it to our conversation.</p></details>
+        <details><summary>Can I change finishes to lower the price?</summary><p>Every O&rsquo;Grady home is built to the same standard, and that standard is included in the price. You can upgrade above it, but we don&rsquo;t build below it. It&rsquo;s what keeps every home in the neighborhood, including yours, built to last and holding its value.</p></details>
+        <details><summary>Why do you ask about my price range?</summary><p>So we can make the most of your 20 minutes and show you the homes that fit. If an O&rsquo;Grady home isn&rsquo;t the right fit, our Sales Partner can still help you find one that is.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════ -->
+  <!-- Netlify form registration: email updates capture -->
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-signup">
+        <div>
+          <div class="footer-signup-title">Be the first to know.</div>
+          <p class="footer-signup-sub">New homes, homesites, and pricing from O&rsquo;Grady Development &mdash; sent straight to you.</p>
+        </div>
+        <button type="button" data-stay-in-the-know style="font-family:var(--body,'Montserrat',sans-serif);font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;padding:16px 34px;background:var(--gold,#b8a88a);color:#1a1a1a;border:none;cursor:pointer;">Stay in the Know</button>
+      </div>
+      <div class="footer-main">
+        <div>
+          <a href="index.html"><img src="images/logos/Gold Logo.png" alt="O'Grady Development Co." class="footer-logo-img" loading="lazy" decoding="async"></a>
+          <p class="footer-address">901 South Garfield Avenue, Suite 202<br>Traverse City, MI 49686</p>
+          <p class="footer-tagline">Building Your Future. Now.®</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <a href="communities.html" class="footer-link">Communities</a>
+          <a href="experience.html" class="footer-link">The O&rsquo;Grady Experience</a>
+          <a href="for-sale.html"    class="footer-link">For Sale</a>
+          <a href="our-work.html"   class="footer-link">Our Work</a>
+          <a href="about.html"       class="footer-link">Our Story</a>
+          <a href="sales-partners.html" class="footer-link">Sales Partners</a>
+          <a href="faq.html"         class="footer-link">FAQ</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <a href="contact.html"   class="footer-link">Contact Us</a>
+          <a href="sell-land.html" class="footer-link">Sell Land</a>
+          <a href="https://www.instagram.com/OGradyDevelopment" target="_blank" rel="noopener" class="footer-link">Instagram</a>
+          <a href="https://www.facebook.com/OGradyDevelopment"  target="_blank" rel="noopener" class="footer-link">Facebook</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <a href="tel:+12314215161"           class="footer-link">(231) 421-5161</a>
+          <a href="mailto:Info@OGradyTeam.com" class="footer-link">Info@OGradyTeam.com</a>
+          <span class="footer-link" style="cursor:default;">Mon – Fri  9am – 5pm</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 O'Grady Development Company. All rights reserved.</div>
+        <div style="display:flex;gap:28px;">
+          <a href="privacy.html" style="font-family:var(--body);font-size:11px;font-weight:300;color:rgba(255,255,255,0.18);">Privacy Policy</a>
+          <a href="terms.html"   style="font-family:var(--body);font-size:11px;font-weight:300;color:rgba(255,255,255,0.18);">Terms of Use</a>
+        </div>
+      </div>
+      <p style="font-family:var(--body);font-size:10px;font-weight:300;color:rgba(255,255,255,0.18);line-height:1.8;padding-top:20px;padding-bottom:88px;border-top:1px solid rgba(255,255,255,0.05);margin-top:8px;">Construction is an ever-changing industry. All pricing, specifications, square footage, and availability referenced on this website are subject to change without notice and are not guaranteed. Please contact our office directly to confirm the most current information before making any purchasing decisions. O'Grady Development Company makes no representations or warranties regarding the accuracy of any details listed herein.</p>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('mob-toggle');
+    const menu   = document.getElementById('mob-menu');
+    const spans  = toggle.querySelectorAll('span');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      document.body.style.overflow = open ? 'hidden' : '';
+      spans[0].style.transform = open ? 'rotate(45deg) translateY(7.5px)' : 'none';
+      spans[1].style.opacity   = open ? '0' : '1';
+      spans[2].style.transform = open ? 'rotate(-45deg) translateY(-7.5px)' : 'none';
+      spans.forEach(s => s.style.background = open ? '#1a1a1a' : '');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open'); document.body.style.overflow = '';
+      spans[0].style.transform = spans[2].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans.forEach(s => s.style.background = '');
+    }));
+
+    const form = document.getElementById('interest-form');
+    const success = document.getElementById('form-success');
+    if (form) form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(data).toString() })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); })
+        .then(() => { form.style.display = 'none'; success.classList.add('show'); success.scrollIntoView({behavior:'smooth', block:'center'}); })
+        .catch(() => { if (window.ogFormError) ogFormError(form); });
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  </script>
+  <script>
+    (function(){
+      var COMMUNITIES = ["Victoria Farms","Westacres","Peninsula Shores","Brook Valley"];
+      var check = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+      document.querySelectorAll('.footer-signup-form .foot-pills').forEach(function(pills){
+        var form = pills.closest('form');
+        var hidden = form.querySelector('input[name="community"]');
+        var everyWrap = form.querySelector('.foot-everything');
+        var everyToggle = form.querySelector('.foot-everything-toggle');
+        COMMUNITIES.forEach(function(name){
+          var pill = document.createElement('label');
+          pill.className = 'foot-pill';
+          pill.innerHTML = '<input type="checkbox" value="'+name+'"><span class="fp-dot">'+check+'</span><span class="fp-name">'+name+'</span>';
+          pills.appendChild(pill);
+        });
+        var boxes = pills.querySelectorAll('input');
+        function sync(){
+          var chosen = [];
+          boxes.forEach(function(b){ b.closest('.foot-pill').classList.toggle('on', b.checked); if(b.checked) chosen.push(b.value); });
+          if (hidden) hidden.value = chosen.join(', ');
+          var all = chosen.length === boxes.length;
+          if (everyToggle){ everyToggle.checked = all; everyWrap.classList.toggle('on', all); }
+        }
+        boxes.forEach(function(b){ b.addEventListener('change', sync); });
+        if (everyToggle){ everyToggle.addEventListener('change', function(){ boxes.forEach(function(b){ b.checked = everyToggle.checked; }); sync(); }); }
+        sync();
+      });
+    })();
+
+    function ogUpdatesSubmit(form, e){
+      e.preventDefault();
+      var msg = form.querySelector('.footer-signup-msg');
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body})
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); })
+        .then(function(){ msg.textContent = "You're on the list \u2014 thank you."; form.querySelector('input[type=email]').value=''; })
+        .catch(function(){ msg.textContent = "Something went wrong. Please try again."; });
+      return false;
+    }
+  </script>
+
+  <script>
+    (function(){
+      var f = document.getElementById('consult-form'), ok = document.getElementById('consult-success');
+      if (!f) return;
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (!f.checkValidity()) { f.reportValidity(); return; }
+        fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString() })
+          .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); })
+          .then(function(){
+            f.style.display = 'none'; ok.classList.add('show'); ok.scrollIntoView({behavior:'smooth', block:'center'});
+            if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'consultation-request', price_range: f.price_range.value }); gtag('event', 'book_consultation', { community: f.community.value }); }
+          })
+          .catch(function(){ if (window.ogFormError) ogFormError(f); });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var v = document.getElementById('x-hero-video'), b = document.getElementById('x-hero-toggle');
+      if (!v) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      if (reduce || saveData) return;
+      v.src = window.innerWidth <= 900 ? 'images/experience/experience-hero-720.mp4' : 'images/experience/experience-hero-1080.mp4';
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        if (v.paused) { v.play(); b.classList.remove('paused'); b.setAttribute('aria-label', 'Pause background video'); }
+        else { v.pause(); b.classList.add('paused'); b.setAttribute('aria-label', 'Play background video'); }
+      });
+    })();
+  </script>
+  <script src="/tracking.js" defer></script>
+  <script src="/stay-in-the-know.js" defer></script>
+</body>
+</html>

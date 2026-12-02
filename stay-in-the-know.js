@@ -193,7 +193,7 @@
         '<div><h2 class="ogsk-thanks">You’re on the list.</h2>' +
           '<p class="ogsk-intro">You’ll be among the first to hear about new O’Grady homes, homesites and pricing. A member of our Live Traverse City Sales Partner team may also reach out personally.</p></div>' +
         '<div class="ogsk-teambox">' + faces + '<span>Karlie, Claire and Christiaan. <a class="ogsk-link" href="/sales-partners.html">Meet our Sales Partners</a></span></div>' +
-        '<a class="ogsk-cta" href="/communities.html">Explore our communities →</a>' +
+        '<a class="ogsk-cta" href="/experience.html#book">Rather talk now? Start a conversation →</a>' +
       '</div>' +
     '</div>' +
     '<div class="ogsk-foot"><img class="lm" src="/images/logos/Live%20Traverse%20City%20Logo.png" alt="Live Traverse City"><i></i><img class="bk" src="/images/logos/Properties%20Christies%20Logo.png" alt="@properties REMI | Christie’s International Real Estate"></div>' +
