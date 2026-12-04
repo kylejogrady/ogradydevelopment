@@ -251,13 +251,13 @@
     .footer-signup .og-hp { position:absolute; left:-9999px; top:-9999px; }
     @media(max-width:768px){ .footer-signup-form { width:100%; } .footer-signup-form input[type=email]{ min-width:0; flex:1; } }
 </style>
-  <link rel="preload" as="image" href="images/experience/experience-hero-poster.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/communities/peninsula-shores/unit-13/lot-13-front-elevation-dusk.jpg" fetchpriority="high">
   <link rel="canonical" href="https://www.ogradydevelopment.com/experience.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The O'Grady Experience | Start a Conversation">
   <meta property="og:description" content="Start with a 20-minute conversation, and we'll show you the O'Grady homes available at every stage and how they can fit you.">
   <meta property="og:url" content="https://www.ogradydevelopment.com/experience.html">
-  <meta property="og:image" content="https://www.ogradydevelopment.com/images/experience/experience-hero-poster.jpg">
+  <meta property="og:image" content="https://www.ogradydevelopment.com/images/communities/peninsula-shores/unit-13/lot-13-front-elevation-dusk.jpg">
   <meta name="robots" content="index, follow">
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-85XKL1C940"></script>
@@ -428,8 +428,7 @@
 
   <!-- ═══ HERO ══════════════════════════════════════ -->
   <section class="x-hero">
-    <video class="x-hero-bg" id="x-hero-video" muted loop playsinline preload="none" poster="images/experience/experience-hero-poster.jpg" aria-label="A tour of an O'Grady Development home, outside and in"></video>
-    <button class="x-hero-toggle" id="x-hero-toggle" type="button" aria-label="Pause background video" hidden><svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+    <img class="x-hero-bg" src="images/communities/peninsula-shores/unit-13/lot-13-front-elevation-dusk.jpg" alt="An O'Grady Development home at dusk, its windows lit warm" fetchpriority="high">
     <div class="x-hero-shade"></div>
     <div class="x-hero-inner">
       <div class="hero-eyebrow h-anim h-d1" style="color:var(--gold-lt);">The O&rsquo;Grady Experience</div>
@@ -716,22 +715,6 @@
             if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'consultation-request', price_range: f.price_range.value }); gtag('event', 'book_consultation', { community: f.community.value }); }
           })
           .catch(function(){ if (window.ogFormError) ogFormError(f); });
-      });
-    })();
-  </script>
-  <script>
-    (function () {
-      var v = document.getElementById('x-hero-video'), b = document.getElementById('x-hero-toggle');
-      if (!v) return;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var saveData = navigator.connection && navigator.connection.saveData;
-      if (reduce || saveData) return;
-      v.src = window.innerWidth <= 900 ? 'images/experience/experience-hero-720.mp4' : 'images/experience/experience-hero-1080.mp4';
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-      b.hidden = false;
-      b.addEventListener('click', function () {
-        if (v.paused) { v.play(); b.classList.remove('paused'); b.setAttribute('aria-label', 'Pause background video'); }
-        else { v.pause(); b.classList.add('paused'); b.setAttribute('aria-label', 'Play background video'); }
       });
     })();
   </script>

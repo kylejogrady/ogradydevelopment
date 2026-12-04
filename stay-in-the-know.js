@@ -23,6 +23,9 @@
   'use strict';
 
   /* ---------- SETTINGS ---------- */
+  // On a break (Dec 2026): set both back to true to bring them back.
+  var AUTO_OPEN_ENABLED  = false; // slide-in pop-up after AUTO_OPEN_SECONDS
+  var CORNER_TAB_ENABLED = false; // small "Stay in the know" tab, bottom-right
   var AUTO_OPEN_SECONDS = 12;
   var SNOOZE_DAYS       = 7;
   var FORM_NAME         = 'stay-in-the-know';
@@ -267,7 +270,7 @@
     }
 
     function showPill() {
-      if (submitted || quietPage) return;
+      if (!CORNER_TAB_ENABLED || submitted || quietPage) return;
       placePill();
       pill.classList.add('show');
       requestAnimationFrame(function () { pill.classList.add('in'); });
@@ -367,7 +370,7 @@
     });
 
     /* ---------- when to show ---------- */
-    var canAuto = !submitted && !shownThisVisit && Date.now() > snoozeUntil && NO_AUTO_OPEN.indexOf(page) === -1 && !quietPage;
+    var canAuto = AUTO_OPEN_ENABLED && !submitted && !shownThisVisit && Date.now() > snoozeUntil && NO_AUTO_OPEN.indexOf(page) === -1 && !quietPage;
     if (canAuto) {
       // Count only time the tab is actually visible.
       var visibleMs = 0, last = Date.now(), timer = setInterval(function () {
