@@ -370,6 +370,7 @@
     .vf19-packet-toggle:hover { background: #e5e0d9; }
     @media (max-width: 900px) { .model-section { grid-template-columns: 1fr; } .model-img { min-height: 0; aspect-ratio: 4/3; } }
   </style>
+  <link rel="stylesheet" href="/site-nav.css">
 </head>
 <body>
 
@@ -381,27 +382,86 @@
       <img src="images/logos/White Logo.png" alt="O'Grady Development Co." class="logo-img logo-img-light">
       <img src="images/logos/Black Logo.png" alt="O'Grady Development Co." class="logo-img logo-img-dark">
     </a>
-    <nav class="nav">
-      <a href="for-sale.html" class="nav-link active">Homes</a>
-      <a href="experience.html" class="nav-link">The O&rsquo;Grady Experience</a>
-      <a href="our-work.html" class="nav-link">Our Work</a>
-      <a href="about.html" class="nav-link">Our Story</a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-item">
+        <a href="for-sale.html" class="nav-link" data-section="homes">Homes<span class="nav-caret" aria-hidden="true"></span></a>
+        <div class="nav-panel nav-panel-wide"><div class="nav-panel-box">
+          <div class="nav-col"><div class="nav-col-label">Communities</div>
+            <a href="victoria-farms.html">Victoria Farms<small>East Bay Township</small></a>
+            <a href="westacres.html">Westacres<small>Long Lake Township</small></a>
+            <a href="peninsula-shores.html">Peninsula Shores<small>Old Mission Peninsula</small></a>
+            <a href="pinecliff.html">Pinecliff<small>Garfield Township</small></a>
+          </div>
+          <div class="nav-col"><div class="nav-col-label">Find a Home</div>
+            <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+            <a href="communities.html">All Communities<small>See them all on the map</small></a>
+            <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
+          </div>
+          <a href="victoria-farms.html#model-home" class="nav-feature">
+            <span class="nav-feature-img"><img src="images/communities/victoria-farms/model-home/vf-model-nav.jpg" alt="" loading="lazy" decoding="async"><span class="nav-feature-play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></span></span>
+            <span class="nav-feature-text"><b>Step Inside the Model Home</b><span>Watch the video tour of the completed Victoria Farms model home.</span><em>Watch the tour &rarr;</em></span>
+          </a>
+        </div></div>
+      </div>
+      <a href="experience.html" class="nav-link" data-section="experience">The O&rsquo;Grady Experience</a>
+      <a href="our-work.html" class="nav-link" data-section="work">Our Work</a>
+      <div class="nav-item">
+        <a href="about.html" class="nav-link" data-section="about">About<span class="nav-caret" aria-hidden="true"></span></a>
+        <div class="nav-panel nav-panel-narrow"><div class="nav-panel-box">
+          <div class="nav-col"><div class="nav-col-label">About O&rsquo;Grady</div>
+            <a href="about.html">Our Story<small>Building in Michigan since 1989</small></a>
+            <a href="sales-partners.html">Sales Partners<small>The team who serves our buyers</small></a>
+            <a href="faq.html">FAQ<small>Answers to common questions</small></a>
+            <a href="contact.html">Contact<small>901 S. Garfield Ave, Suite 202</small></a>
+          </div>
+        </div></div>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="tel:+12314999999" class="nav-link nav-phone" aria-label="Call 231.499.9999"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone-txt">231.499.9999</span></a>
       <a href="experience.html#book" class="nav-cta">Start a Conversation</a>
     </nav>
+    <a href="tel:+12314999999" class="nav-phone-mob" aria-label="Call 231.499.9999"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
     <button class="mobile-toggle" id="mob-toggle" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <div class="mobile-menu" id="mob-menu">
-    <a href="index.html">Home</a>
-    <a href="for-sale.html">Homes for Sale</a>
-    <a href="communities.html">Communities</a>
-    <a href="experience.html">The O&rsquo;Grady Experience</a>
-    <a href="our-work.html">Our Work</a>
-    <a href="about.html">Our Story</a>
-    <a href="sales-partners.html">Sales Partners</a>
-    <a href="contact.html">Contact</a>
+  <div class="mobile-menu mm" id="mob-menu">
+    <div class="mm-inner">
+      <div class="mm-group" data-section="homes">
+        <button type="button" class="mm-head" aria-expanded="false">Homes<span class="mm-plus" aria-hidden="true"></span></button>
+        <div class="mm-sub">
+          <div class="mm-sub-label">Communities</div>
+          <a href="victoria-farms.html">Victoria Farms<small>East Bay Township</small></a>
+          <a href="westacres.html">Westacres<small>Long Lake Township</small></a>
+          <a href="peninsula-shores.html">Peninsula Shores<small>Old Mission Peninsula</small></a>
+          <a href="pinecliff.html">Pinecliff<small>Garfield Township</small></a>
+          <div class="mm-sub-label">Find a Home</div>
+          <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+          <a href="communities.html">All Communities<small>See them all on the map</small></a>
+          <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
+        </div>
+      </div>
+      <a class="mm-link" href="experience.html">The O&rsquo;Grady Experience</a>
+      <a class="mm-link" href="our-work.html">Our Work</a>
+      <div class="mm-group" data-section="about">
+        <button type="button" class="mm-head" aria-expanded="false">About<span class="mm-plus" aria-hidden="true"></span></button>
+        <div class="mm-sub">
+          <a href="about.html">Our Story<small>Building in Michigan since 1989</small></a>
+          <a href="sales-partners.html">Sales Partners<small>The team who serves our buyers</small></a>
+          <a href="faq.html">FAQ<small>Answers to common questions</small></a>
+          <a href="contact.html">Contact<small>901 S. Garfield Ave, Suite 202</small></a>
+        </div>
+      </div>
+      <a class="mm-feature" href="victoria-farms.html#model-home">
+        <span class="mm-feature-img"><img src="images/communities/victoria-farms/model-home/vf-model-nav.jpg" alt="" loading="lazy" decoding="async"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></i></span>
+        <span class="mm-feature-text"><b>Step Inside the Model Home</b><span>Watch the tour &rarr;</span></span>
+      </a>
+      <div class="mm-actions">
+        <a class="mm-call" href="tel:+12314999999"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 231.499.9999</a>
+        <a class="mm-cta" href="experience.html#book">Start a Conversation</a>
+      </div>
+    </div>
   </div>
 
 
@@ -451,7 +511,7 @@
     <div class="sticky-bar-address">1179 Victoria Farms Drive, Traverse City, MI 49696</div>
     <div class="sticky-bar-price">$995,000</div>
     <div class="sticky-bar-actions">
-      <a href="tel:+12314215161" class="sticky-btn sticky-btn-gold">(231) 421-5161</a>
+      <a href="tel:+12314999999" class="sticky-btn sticky-btn-gold">231.499.9999</a>
       <button class="sticky-btn sticky-btn-dark" onclick="openPopup()">Schedule a Showing</button>
     </div>
   </div>
@@ -646,7 +706,7 @@
         <p class="t-body" style="color:rgba(255,255,255,0.55);text-align:center;max-width:440px;">Tell us a little about yourself and a member of our team will reach out within one business day to set up a showing.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
           <button class="btn btn-white" onclick="openPopup()">Schedule a Showing</button>
-          <a href="tel:+12314215161" class="btn" style="border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);">(231) 421-5161</a>
+          <a href="tel:+12314999999" class="btn" style="border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);">231.499.9999</a>
         </div>
       </div>
     </div>
@@ -852,5 +912,6 @@
       } else { window.location.href = 'contact.html?community=victoria-farms'; }
     };
   </script>
+  <script src="/site-nav.js" defer></script>
 </body>
 </html>

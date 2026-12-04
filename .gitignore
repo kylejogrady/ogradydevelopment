@@ -1,0 +1,9 @@
+# Mac system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Claude working files (scripts, previews) - not part of the website
+Claude outputs/

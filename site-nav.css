@@ -1,0 +1,96 @@
+/* ============================================
+   O'GRADY DEVELOPMENT COMPANY
+   Site header: dropdown menus, phone, grouped phone menu
+   Loaded on every page after the page's own styles.
+   ============================================ */
+
+/* ---------- Desktop: dropdown items ---------- */
+.header .nav { gap: 34px; }
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-item > .nav-link { display: inline-flex; align-items: center; gap: 7px; }
+.nav-caret { display: inline-block; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: 0.8; transition: transform 0.3s; }
+.nav-item.open .nav-caret, .nav-item:hover .nav-caret { transform: translateY(1px) rotate(-135deg); }
+
+.nav-panel {
+  position: absolute; top: 100%; left: -32px; z-index: 300;
+  padding-top: 22px;                       /* hover bridge between link and panel */
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0.3s;
+}
+.nav-item:hover > .nav-panel,
+.nav-item:focus-within > .nav-panel,
+.nav-item.open > .nav-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.nav-item.closed > .nav-panel { opacity: 0 !important; visibility: hidden !important; }
+.nav-panel-box {
+  position: relative; background: #faf9f7; box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+  display: grid; text-align: left;
+}
+.nav-panel-box::before { content: ''; position: absolute; top: -7px; left: var(--caret, 56px); width: 14px; height: 14px; background: #faf9f7; transform: rotate(45deg); }
+.nav-panel-wide .nav-panel-box { width: 760px; grid-template-columns: 1fr 1fr 300px; }
+.nav-panel-narrow .nav-panel-box { width: 300px; grid-template-columns: 1fr; }
+
+.nav-col { padding: 32px 34px 30px; }
+.nav-col + .nav-col { padding-left: 0; }
+.nav-col-label { font-family: var(--body, 'Montserrat', sans-serif); font-size: 8.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold, #b8a88a); margin-bottom: 14px; }
+.nav-panel .nav-col a { display: block; padding: 8px 0 9px; border-bottom: 1px solid rgba(0,0,0,0.07); font-family: var(--display, 'Cormorant Garamond', serif); font-size: 21px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--dark, #1a1a1a); line-height: 1.2; transition: color 0.25s, padding-left 0.3s; }
+.nav-panel .nav-col a:hover { color: var(--gold, #b8a88a); padding-left: 4px; }
+.nav-panel .nav-col a small { display: block; margin-top: 3px; font-family: var(--body, 'Montserrat', sans-serif); font-size: 10px; font-weight: 300; letter-spacing: 0.4px; color: #8a8a8a; }
+
+.nav-feature { display: flex; flex-direction: column; background: var(--dark, #1a1a1a); color: #fff; }
+.nav-feature-img { position: relative; height: 180px; overflow: hidden; }
+.nav-feature-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.4s, transform 1s cubic-bezier(0.22,1,0.36,1); }
+.nav-feature:hover .nav-feature-img img { opacity: 1; transform: scale(1.04); }
+.nav-feature-play { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.9); background: rgba(12,10,8,0.3); display: flex; align-items: center; justify-content: center; }
+.nav-feature-text { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 6px; }
+.nav-feature-text b { font-family: var(--display, 'Cormorant Garamond', serif); font-size: 23px; font-weight: 400; line-height: 1.15; }
+.nav-feature-text span { font-family: var(--body, 'Montserrat', sans-serif); font-size: 11px; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.65); letter-spacing: 0; text-transform: none; }
+.nav-feature-text em { margin-top: 8px; font-style: normal; font-family: var(--body, 'Montserrat', sans-serif); font-size: 9.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-lt, #cfc0a6); }
+
+/* ---------- Desktop: phone ---------- */
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.3); }
+.nav-phone { display: inline-flex; align-items: center; gap: 8px; letter-spacing: 1.5px !important; white-space: nowrap; }
+.nav-phone svg { flex-shrink: 0; }
+.nav-phone::after { display: none; }
+
+@media (max-width: 1360px) { .header .nav { gap: 24px; } }
+@media (max-width: 1260px) { .nav-phone-txt { display: none; } }
+
+/* ---------- Phones & tablets ---------- */
+.nav-phone-mob { display: none; }
+@media (max-width: 1180px) {
+  .header .nav { display: none !important; }
+  .header .mobile-toggle { display: block !important; }
+  .nav-phone-mob { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: auto; margin-right: 6px; color: #fff; }
+}
+
+.mobile-menu.mm { justify-content: flex-start; align-items: stretch; gap: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 88px 24px 40px; }
+.mm-inner { width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; }
+.mobile-menu.mm .mm-link,
+.mobile-menu.mm .mm-head { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid rgba(0,0,0,0.08); background: none; cursor: pointer; text-align: left; font-family: var(--display, 'Cormorant Garamond', serif); font-size: 30px; font-weight: 300; letter-spacing: 0.5px; color: var(--dark, #1a1a1a); line-height: 1.15; }
+.mm-plus { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.mm-plus::before, .mm-plus::after { content: ''; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1px; background: var(--gold, #b8a88a); transition: transform 0.3s; }
+.mm-plus::after { transform: rotate(90deg); }
+.mm-group.open .mm-plus::after { transform: rotate(0deg); }
+.mm-sub { display: none; padding: 6px 0 14px 2px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.mm-group.open .mm-sub { display: block; }
+.mm-group.open .mm-head { border-bottom-color: transparent; }
+.mm-sub-label { margin: 12px 0 4px; font-family: var(--body, 'Montserrat', sans-serif); font-size: 8.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold, #b8a88a); }
+.mobile-menu.mm .mm-sub a { display: block; padding: 9px 0; font-family: var(--display, 'Cormorant Garamond', serif); font-size: 21px; font-weight: 400; letter-spacing: 0; color: var(--dark, #1a1a1a); }
+.mobile-menu.mm .mm-sub a small { display: block; font-family: var(--body, 'Montserrat', sans-serif); font-size: 10px; font-weight: 300; color: #8a8a8a; margin-top: 2px; }
+
+.mobile-menu.mm .mm-feature { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin: 24px 0 8px; background: var(--dark, #1a1a1a); color: #fff; font-size: inherit; }
+.mm-feature-img { position: relative; height: 90px; overflow: hidden; }
+.mm-feature-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.mm-feature-img i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid #fff; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
+.mm-feature-text b { display: block; font-family: var(--display, 'Cormorant Garamond', serif); font-size: 19px; font-weight: 400; line-height: 1.2; }
+.mm-feature-text span { display: block; margin-top: 4px; font-family: var(--body, 'Montserrat', sans-serif); font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-lt, #cfc0a6); }
+
+.mm-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.mobile-menu.mm .mm-actions a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 20px; font-family: var(--body, 'Montserrat', sans-serif); font-size: 10.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; }
+.mobile-menu.mm .mm-call { background: var(--dark, #1a1a1a); color: #fff; }
+.mobile-menu.mm .mm-cta { border: 1px solid var(--dark, #1a1a1a); color: var(--dark, #1a1a1a); }
+
+/* Keep the menu button (and logo) above the open phone menu */
+body.menu-open .header { z-index: 1000; background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.menu-open .header .logo-img-light { display: none; }
+body.menu-open .header .logo-img-dark { display: block; filter: none; }

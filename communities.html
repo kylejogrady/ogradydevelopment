@@ -199,6 +199,13 @@
     @keyframes hFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
     .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
 
+    /* Desktop: Victoria Farms wide across two columns, then four cards */
+    @media (min-width: 1101px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .comm-card-featured { grid-column: span 2; flex-direction: row; }
+      .comm-card-featured .comm-card-img { flex: 1.25; aspect-ratio: auto; min-height: 440px; }
+      .comm-card-featured .comm-card-right { flex: 1; }
+    }
     /* ─── RESPONSIVE ──────────────────────────────── */
     @media (max-width: 1100px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
@@ -240,7 +247,41 @@
     .footer-signup-msg { font-family:var(--body,'Montserrat',sans-serif); font-size:12px; color:var(--gold-lt,#cfc0a6); flex-basis:100%; }
     .footer-signup .og-hp { position:absolute; left:-9999px; top:-9999px; }
     @media(max-width:768px){ .footer-signup-form { width:100%; } .footer-signup-form input[type=email]{ min-width:0; flex:1; } }
-</style>
+
+    /* ─── WHERE WE BUILD (MAP) ───────────────────── */
+    .map-section { background: var(--warm); }
+    .map-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; min-height: 640px; }
+    .map-copy { padding: 104px 64px 96px max(64px, calc((100vw - 1440px) / 2 + 64px)); display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+    .map-copy .t-lg em { font-style: italic; color: var(--gold); }
+    .map-lede { font-family: var(--body); font-size: 13.5px; font-weight: 300; line-height: 2; color: var(--text); max-width: 480px; }
+    .map-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid rgba(0,0,0,0.1); max-width: 480px; }
+    .map-list button { width: 100%; display: flex; gap: 16px; align-items: center; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; cursor: pointer; font-family: var(--body); font-size: 11.5px; font-weight: 300; color: var(--text); transition: background .3s; }
+    .map-list button:hover, .map-list button.on { background: rgba(184,168,138,0.12); }
+    .map-list b { display: block; font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--dark); }
+    .map-n { width: 28px; height: 28px; border-radius: 50%; background: var(--dark); color: #fff; font-family: var(--body); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .map-frame { position: relative; min-height: 520px; background: #1f2a2e; }
+    #odc-map { position: absolute; inset: 0; }
+    .odc-pin { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--gold); border: 2px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
+    .odc-pin span { transform: rotate(45deg); font-family: var(--body); font-size: 12px; font-weight: 600; color: #fff; }
+    .odc-pin.on { background: var(--dark); }
+    .map-hint { position: absolute; left: 12px; bottom: 28px; z-index: 500; font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 1px; color: #fff; background: rgba(17,16,16,0.7); padding: 7px 11px; pointer-events: none; }
+    .map-flash { position: absolute; inset: 0; z-index: 600; display: flex; align-items: center; justify-content: center; background: rgba(17,16,16,0.45); color: #fff; font-family: var(--body); font-size: 14px; font-weight: 500; letter-spacing: .5px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+    .map-flash.show { opacity: 1; }
+    .leaflet-popup-content-wrapper { border-radius: 0 !important; }
+    .map-place-icon { width: 0 !important; height: 0 !important; background: none; border: 0; }
+    .map-place { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 10px rgba(0,0,0,0.55); }
+    .map-place-town { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+    .map-place-city { font-family: var(--display); font-size: 22px; font-weight: 400; letter-spacing: 0.5px; }
+    .map-place-area { font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+    .map-place-water { font-family: var(--display); font-size: 18px; font-style: italic; font-weight: 300; color: #cfe3ec; }
+    .odc-pop { font-family: var(--body); min-width: 200px; }
+    .odc-pop img { width: 100%; height: 110px; object-fit: cover; display: block; margin-bottom: 10px; }
+    .odc-pop b { display: block; font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--dark); }
+    .odc-pop small { display: block; font-size: 10.5px; color: var(--text); margin: 2px 0 8px; }
+    .odc-pop a { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    @media (max-width: 1000px) { .map-grid { grid-template-columns: 1fr; } .map-copy { padding: 72px 20px 40px; } .map-frame { min-height: 420px; } }
+    .map-section { scroll-margin-top: 72px; }
+  </style>
 
   <!-- SEO: Canonical -->
   <link rel="canonical" href="https://www.ogradydevelopment.com/communities.html">
@@ -314,6 +355,7 @@
     @media (max-width: 1320px) { .header .nav { gap: 24px; } }
     @media (max-width: 1180px) { .header .nav { display: none; } .header .mobile-toggle { display: block; } }
   </style>
+  <link rel="stylesheet" href="/site-nav.css">
 </head>
 <body>
 
@@ -346,27 +388,86 @@
     <a href="index.html" class="logo">
       <img src="images/logos/Black Logo.png" alt="O'Grady Development Co." class="logo-img">
     </a>
-    <nav class="nav">
-      <a href="for-sale.html" class="nav-link active">Homes</a>
-      <a href="experience.html" class="nav-link">The O&rsquo;Grady Experience</a>
-      <a href="our-work.html" class="nav-link">Our Work</a>
-      <a href="about.html" class="nav-link">Our Story</a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-item">
+        <a href="for-sale.html" class="nav-link" data-section="homes">Homes<span class="nav-caret" aria-hidden="true"></span></a>
+        <div class="nav-panel nav-panel-wide"><div class="nav-panel-box">
+          <div class="nav-col"><div class="nav-col-label">Communities</div>
+            <a href="victoria-farms.html">Victoria Farms<small>East Bay Township</small></a>
+            <a href="westacres.html">Westacres<small>Long Lake Township</small></a>
+            <a href="peninsula-shores.html">Peninsula Shores<small>Old Mission Peninsula</small></a>
+            <a href="pinecliff.html">Pinecliff<small>Garfield Township</small></a>
+          </div>
+          <div class="nav-col"><div class="nav-col-label">Find a Home</div>
+            <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+            <a href="communities.html">All Communities<small>See them all on the map</small></a>
+            <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
+          </div>
+          <a href="victoria-farms.html#model-home" class="nav-feature">
+            <span class="nav-feature-img"><img src="images/communities/victoria-farms/model-home/vf-model-nav.jpg" alt="" loading="lazy" decoding="async"><span class="nav-feature-play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></span></span>
+            <span class="nav-feature-text"><b>Step Inside the Model Home</b><span>Watch the video tour of the completed Victoria Farms model home.</span><em>Watch the tour &rarr;</em></span>
+          </a>
+        </div></div>
+      </div>
+      <a href="experience.html" class="nav-link" data-section="experience">The O&rsquo;Grady Experience</a>
+      <a href="our-work.html" class="nav-link" data-section="work">Our Work</a>
+      <div class="nav-item">
+        <a href="about.html" class="nav-link" data-section="about">About<span class="nav-caret" aria-hidden="true"></span></a>
+        <div class="nav-panel nav-panel-narrow"><div class="nav-panel-box">
+          <div class="nav-col"><div class="nav-col-label">About O&rsquo;Grady</div>
+            <a href="about.html">Our Story<small>Building in Michigan since 1989</small></a>
+            <a href="sales-partners.html">Sales Partners<small>The team who serves our buyers</small></a>
+            <a href="faq.html">FAQ<small>Answers to common questions</small></a>
+            <a href="contact.html">Contact<small>901 S. Garfield Ave, Suite 202</small></a>
+          </div>
+        </div></div>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="tel:+12314999999" class="nav-link nav-phone" aria-label="Call 231.499.9999"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone-txt">231.499.9999</span></a>
       <a href="experience.html#book" class="nav-cta">Start a Conversation</a>
     </nav>
+    <a href="tel:+12314999999" class="nav-phone-mob" aria-label="Call 231.499.9999"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
     <button style="touch-action:manipulation;"  class="mobile-toggle" id="mob-toggle" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <div class="mobile-menu" id="mob-menu">
-    <a href="index.html">Home</a>
-    <a href="for-sale.html">Homes for Sale</a>
-    <a href="communities.html">Communities</a>
-    <a href="experience.html">The O&rsquo;Grady Experience</a>
-    <a href="our-work.html">Our Work</a>
-    <a href="about.html">Our Story</a>
-    <a href="sales-partners.html">Sales Partners</a>
-    <a href="contact.html">Contact</a>
+  <div class="mobile-menu mm" id="mob-menu">
+    <div class="mm-inner">
+      <div class="mm-group" data-section="homes">
+        <button type="button" class="mm-head" aria-expanded="false">Homes<span class="mm-plus" aria-hidden="true"></span></button>
+        <div class="mm-sub">
+          <div class="mm-sub-label">Communities</div>
+          <a href="victoria-farms.html">Victoria Farms<small>East Bay Township</small></a>
+          <a href="westacres.html">Westacres<small>Long Lake Township</small></a>
+          <a href="peninsula-shores.html">Peninsula Shores<small>Old Mission Peninsula</small></a>
+          <a href="pinecliff.html">Pinecliff<small>Garfield Township</small></a>
+          <div class="mm-sub-label">Find a Home</div>
+          <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+          <a href="communities.html">All Communities<small>See them all on the map</small></a>
+          <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
+        </div>
+      </div>
+      <a class="mm-link" href="experience.html">The O&rsquo;Grady Experience</a>
+      <a class="mm-link" href="our-work.html">Our Work</a>
+      <div class="mm-group" data-section="about">
+        <button type="button" class="mm-head" aria-expanded="false">About<span class="mm-plus" aria-hidden="true"></span></button>
+        <div class="mm-sub">
+          <a href="about.html">Our Story<small>Building in Michigan since 1989</small></a>
+          <a href="sales-partners.html">Sales Partners<small>The team who serves our buyers</small></a>
+          <a href="faq.html">FAQ<small>Answers to common questions</small></a>
+          <a href="contact.html">Contact<small>901 S. Garfield Ave, Suite 202</small></a>
+        </div>
+      </div>
+      <a class="mm-feature" href="victoria-farms.html#model-home">
+        <span class="mm-feature-img"><img src="images/communities/victoria-farms/model-home/vf-model-nav.jpg" alt="" loading="lazy" decoding="async"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></i></span>
+        <span class="mm-feature-text"><b>Step Inside the Model Home</b><span>Watch the tour &rarr;</span></span>
+      </a>
+      <div class="mm-actions">
+        <a class="mm-call" href="tel:+12314999999"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 231.499.9999</a>
+        <a class="mm-cta" href="experience.html#book">Start a Conversation</a>
+      </div>
+    </div>
   </div>
 
   <!-- ═══ PAGE HERO ═══════════════════════════════ -->
@@ -379,146 +480,138 @@
         </div>
         <div class="hero-right h-anim h-d3">
           <div class="rule"></div>
-          <p class="t-body">Four thoughtfully planned communities across Northern Michigan — from bayfront homes on Old Mission Peninsula to acreage on the west side of Traverse City.</p>
-          <div class="status-pills">
-            <div class="status-pill pill-available">3 Active Communities</div>
-            <div class="status-pill pill-coming">2 Coming Soon</div>
-          </div>
+          <p class="t-body">Five O&rsquo;Grady communities across Grand Traverse &mdash; from bayfront homes on Old Mission Peninsula to acreage on the west side of Traverse City.</p>
+        </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ FILTER BAR ════════════════════════════════ -->
-  <div class="filter-bar">
-    <div class="wrap">
-      <div class="filter-bar-inner">
-        <div class="filter-tabs">
-          <button style="touch-action:manipulation;"  class="filter-tab active" data-filter="all">All Communities</button>
-          <button style="touch-action:manipulation;"  class="filter-tab" data-filter="active">Active</button>
-          <button style="touch-action:manipulation;"  class="filter-tab" data-filter="coming">Coming Soon</button>
-        </div>
-        
+  <!-- ═══ WHERE WE BUILD (MAP) ═══════════════════════ -->
+  <section class="map-section" id="where-we-build" aria-label="Where we build">
+    <div class="map-grid">
+      <div class="map-copy">
+        <div class="fade-up" style="display:flex;align-items:center;gap:14px;"><div class="rule"></div><span class="t-label">The Map</span></div>
+        <h2 class="t-lg fade-up delay-1">Five Communities.<br><em>One Standard.</em></h2>
+        <p class="map-lede fade-up delay-2">Every home in these communities is built by O&rsquo;Grady Development. Tap a community to see where it sits, then explore the homes available there and what&rsquo;s coming next.</p>
+        <ol class="map-list fade-up delay-2">
+          <li><button type="button" data-pin="0"><span class="map-n">1</span><span><b>Peninsula Shores</b>Old Mission Peninsula</span></button></li>
+          <li><button type="button" data-pin="1"><span class="map-n">2</span><span><b>Victoria Farms</b>East Bay Township</span></button></li>
+          <li><button type="button" data-pin="2"><span class="map-n">3</span><span><b>Westacres</b>Long Lake Township</span></button></li>
+          <li><button type="button" data-pin="3"><span class="map-n">4</span><span><b>Brook Valley</b>Long Lake Township</span></button></li>
+          <li><button type="button" data-pin="4"><span class="map-n">5</span><span><b>Pinecliff</b>Garfield Township</span></button></li>
+        </ol>
       </div>
+      <div class="map-frame fade-up delay-1"><div id="odc-map" role="region" aria-label="Map of O'Grady Development communities around Traverse City"></div></div>
     </div>
-  </div>
+  </section>
 
   <!-- ═══ COMMUNITIES GRID ════════════════════════ -->
   <section class="communities-section">
     <div class="wrap">
       <div class="grid" id="comm-grid">
 
-        <!-- ── PENINSULA SHORES — Featured ── -->
-        <a href="peninsula-shores.html" class="comm-card comm-card-featured fade-up" data-status="active">
+        <a href="victoria-farms.html" class="comm-card comm-card-featured fade-up">
           <div class="comm-card-img">
-            <img src="images/communities/main-community-images/peninsula-shores.jpg" alt="Peninsula Shores — Old Mission Peninsula waterfront community" loading="lazy">
-            <div class="comm-badge badge-available">Available Now</div>
-            <div class="comm-price-overlay">
-              <div class="comm-price">From $3.2MM+</div>
-            </div>
-          </div>
-          <div class="comm-card-right">
-            <div class="comm-card-body">
-              <div class="comm-location-row">
-                <div class="comm-dot"></div>
-                <span class="comm-location-text">Old Mission Peninsula</span>
-              </div>
-              <div class="comm-name">Peninsula Shores</div>
-              <p class="comm-desc">A private, gated waterfront community featuring luxury homes with shared East Grand Traverse Bay frontage. One of Northern Michigan's most exceptional settings.</p>
-              <div class="comm-features">
-                <span class="comm-feature-tag">Gated</span>
-                <span class="comm-feature-tag">Bay Frontage</span>
-                <span class="comm-feature-tag">1 Home Available</span>
-                <span class="comm-feature-tag">Waters Edge Drive</span>
-              </div>
-            </div>
-            <div class="comm-card-footer">
-              <span class="comm-more">Explore Community</span>
-              <span class="comm-status-tag">Available Now</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- ── VICTORIA FARMS ── -->
-        <a href="victoria-farms.html" class="comm-card fade-up delay-1" data-status="active">
-          <div class="comm-card-img">
-            <img src="images/communities/main-community-images/victoria-farms-community.jpg" alt="The completed Victoria Farms model home — East Bay Township" loading="lazy">
-            <div class="comm-badge badge-selling">Now Selling</div>
+            <img src="images/communities/main-community-images/victoria-farms-community.jpg" alt="The Victoria Farms model home, East Bay Township" loading="lazy">
+            <div class="comm-badge badge-available">Homes Available Now</div>
             <div class="comm-price-overlay">
               <div class="comm-price">From $995,000</div>
             </div>
           </div>
-          <div class="comm-card-body">
-            <div class="comm-location-row">
-              <div class="comm-dot"></div>
-              <span class="comm-location-text">East Bay Township</span>
+          <div class="comm-card-right">
+            <div class="comm-card-body">
+              <div class="comm-location-row"><div class="comm-dot"></div><span class="comm-location-text">East Bay Township</span></div>
+              <div class="comm-name">Victoria Farms</div>
+              <p class="comm-desc">Rolling countryside about 15 minutes from downtown Traverse City. Tour the completed model home and see the homes available now, with more underway.</p>
+              <div class="comm-features">
+              <span class="comm-feature-tag">3 Homes Available Now</span>
+              <span class="comm-feature-tag">Model Home Open to Tour</span>
+              <span class="comm-feature-tag">More Homes Underway</span>
+              </div>
             </div>
-            <div class="comm-name">Victoria Farms</div>
-            <p class="comm-desc">A brand new subdivision on scenic rolling terrain off Three Mile Road — about 15 minutes from downtown Traverse City, close to everything yet set apart from it all.</p>
-            <div class="comm-features">
-              <span class="comm-feature-tag">New Construction</span>
-              <span class="comm-feature-tag">Rolling Terrain</span>
-              <span class="comm-feature-tag">Three Mile Road</span>
+            <div class="comm-card-footer">
+              <span class="comm-more">Explore Community</span>
             </div>
-          </div>
-          <div class="comm-card-footer">
-            <span class="comm-more">Explore Community</span>
-            <span class="comm-status-tag">Now Selling</span>
           </div>
         </a>
 
-        <!-- ── WESTACRES ── -->
-        <a href="westacres.html" class="comm-card fade-up delay-1" data-status="coming">
+        <a href="westacres.html" class="comm-card fade-up delay-1">
           <div class="comm-card-img">
-            <img src="images/communities/main-community-images/westacres-road.jpg" alt="Westacres and the new Church View Drive from above" loading="lazy" style="object-position:center 60%;">
-            <div class="comm-badge badge-coming">Coming Soon</div>
-            <div class="comm-price-overlay">
-              <div class="comm-price">Home Packages Coming Soon</div>
-            </div>
+            <img src="images/communities/main-community-images/westacres-road.jpg" alt="Westacres and Church View Drive from above" loading="lazy">
+            <div class="comm-badge badge-available">Home Packages Coming Soon</div>
           </div>
           <div class="comm-card-body">
-            <div class="comm-location-row">
-              <div class="comm-dot"></div>
-              <span class="comm-location-text">Long Lake Township</span>
-            </div>
-            <div class="comm-name">Westacres</div>
-            <p class="comm-desc">A 17-homesite acreage community with new homes built by O&rsquo;Grady Development. The road is in, and home packages are underway and coming soon.</p>
-            <div class="comm-features">
-              <span class="comm-feature-tag">17 Total Homesites</span>
-              <span class="comm-feature-tag">2.5–3 Acre Homesites</span>
-              <span class="comm-feature-tag">Underground Electric &amp; Cable</span>
-              <span class="comm-feature-tag">Church View Drive</span>
-            </div>
-          </div>
-          <div class="comm-card-footer">
-            <span class="comm-more">Learn More</span>
-            <span class="comm-status-tag">Coming Soon</span>
-          </div>
-        </a>
-
-        <!-- ── BROOK VALLEY ── -->
-        <a href="brook-valley.html" class="comm-card fade-up delay-2" data-status="coming">
-          <div class="comm-card-img">
-            <img src="images/communities/brook-valley/brook-valley-hero.jpg" alt="Brook Valley — Long Lake Township" loading="lazy">
-            <div class="comm-badge badge-coming">Coming Soon</div>
-          </div>
-          <div class="comm-card-body">
-            <div class="comm-location-row">
-              <div class="comm-dot"></div>
-              <span class="comm-location-text">Long Lake Township</span>
-            </div>
-            <div class="comm-name">Brook Valley</div>
-            <p class="comm-desc">A brand new subdivision 4 miles west of Traverse City — currently in the planning and engineering phase. Join the interest list for priority access at launch.</p>
-            <div class="comm-features">
-              <span class="comm-feature-tag">4 Mi West of TC</span>
-              <span class="comm-feature-tag">Interest List Open</span>
+              <div class="comm-location-row"><div class="comm-dot"></div><span class="comm-location-text">Long Lake Township</span></div>
+              <div class="comm-name">Westacres</div>
+              <p class="comm-desc">New O&rsquo;Grady homes on 2.5 to 3 acres on the west side of Traverse City. The road is in, and home packages are underway.</p>
+              <div class="comm-features">
+              <span class="comm-feature-tag">17 Homesites</span>
+              <span class="comm-feature-tag">2.5&ndash;3 Acres</span>
               <span class="comm-feature-tag">Home Packages Coming Soon</span>
+              </div>
             </div>
+            <div class="comm-card-footer">
+              <span class="comm-more">Explore Community</span>
+            </div>
+        </a>
+
+        <a href="peninsula-shores.html" class="comm-card fade-up delay-1">
+          <div class="comm-card-img">
+            <img src="images/communities/main-community-images/peninsula-shores.jpg" alt="Peninsula Shores on Old Mission Peninsula" loading="lazy">
           </div>
-          <div class="comm-card-footer">
-            <span class="comm-more">Learn More</span>
-            <span class="comm-status-tag">Coming Soon</span>
+          <div class="comm-card-body">
+              <div class="comm-location-row"><div class="comm-dot"></div><span class="comm-location-text">Old Mission Peninsula</span></div>
+              <div class="comm-name">Peninsula Shores</div>
+              <p class="comm-desc">A private, gated community with shared East Grand Traverse Bay frontage. Our most recent homes here have sold &mdash; ask us about future opportunities.</p>
+              <div class="comm-features">
+              <span class="comm-feature-tag">Gated</span>
+              <span class="comm-feature-tag">Bay Frontage</span>
+              <span class="comm-feature-tag">Recently Sold Homes</span>
+              </div>
+            </div>
+            <div class="comm-card-footer">
+              <span class="comm-more">Explore Community</span>
+            </div>
+        </a>
+
+        <a href="pinecliff.html" class="comm-card fade-up delay-2">
+          <div class="comm-card-img">
+            <img src="images/communities/pinecliff/pinecliff-card.jpg" alt="Pinecliff, Garfield Township" loading="lazy">
+            <div class="comm-badge badge-available">Coming Soon</div>
           </div>
+          <div class="comm-card-body">
+              <div class="comm-location-row"><div class="comm-dot"></div><span class="comm-location-text">Garfield Township</span></div>
+              <div class="comm-name">Pinecliff</div>
+              <p class="comm-desc">Townhomes near the Traverse City Golf &amp; Country Club, close to town and built to the O&rsquo;Grady standard.</p>
+              <div class="comm-features">
+              <span class="comm-feature-tag">Townhomes</span>
+              <span class="comm-feature-tag">Near the Golf &amp; Country Club</span>
+              <span class="comm-feature-tag">Coming Soon</span>
+              </div>
+            </div>
+            <div class="comm-card-footer">
+              <span class="comm-more">Explore Community</span>
+            </div>
+        </a>
+
+        <a href="brook-valley.html" class="comm-card fade-up delay-2">
+          <div class="comm-card-img">
+            <img src="images/communities/brook-valley/brook-valley-hero.jpg" alt="Brook Valley, Long Lake Township" loading="lazy">
+          </div>
+          <div class="comm-card-body">
+              <div class="comm-location-row"><div class="comm-dot"></div><span class="comm-location-text">Long Lake Township</span></div>
+              <div class="comm-name">Brook Valley</div>
+              <p class="comm-desc">Wooded half-acre homesites with municipal water, about 4 miles west of downtown Traverse City.</p>
+              <div class="comm-features">
+              <span class="comm-feature-tag">4 Miles to Downtown</span>
+              <span class="comm-feature-tag">Wooded Homesites</span>
+              <span class="comm-feature-tag">Municipal Water</span>
+              </div>
+            </div>
+            <div class="comm-card-footer">
+              <span class="comm-more">Explore Community</span>
+            </div>
         </a>
 
       </div>
@@ -689,5 +782,72 @@
   </script>
   <script src="/tracking.js" defer></script>
   <script src="/stay-in-the-know.js" defer></script>
+  <script src="/site-nav.js" defer></script>
+  <script>
+    /* Where We Build map: Leaflet loads only when the section nears the screen.
+       Pin locations: edit lat/lng here. */
+    (function(){
+      var el = document.getElementById('odc-map'); if (!el) return;
+      var PINS = [
+        { n:'Peninsula Shores', place:'Old Mission Peninsula', lat:44.913493, lng:-85.492645, url:'peninsula-shores.html', img:'images/communities/main-community-images/peninsula-shores.jpg' },
+        { n:'Victoria Farms', place:'East Bay Township', lat:44.675650, lng:-85.556676, url:'victoria-farms.html', img:'images/communities/main-community-images/victoria-farms-community.jpg' },
+        { n:'Westacres', place:'Long Lake Township', lat:44.774465, lng:-85.762379, url:'westacres.html', img:'images/communities/main-community-images/westacres-road.jpg' },
+        { n:'Brook Valley', place:'Long Lake Township', lat:44.759304, lng:-85.701511, url:'brook-valley.html', img:'images/communities/brook-valley/brook-valley-hero.jpg' },
+        { n:'Pinecliff', place:'Garfield Township', lat:44.734749, lng:-85.628854, url:'pinecliff.html', img:'images/communities/pinecliff/pinecliff-card.jpg' }
+      ];
+      var buttons = document.querySelectorAll('.map-list button'), markers = [], map;
+      function load(cb){
+        if (window.L) return cb();
+        var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+        var js = document.createElement('script'); js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload=cb; document.head.appendChild(js);
+      }
+      function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function select(i){
+        buttons.forEach(function(b,j){ b.classList.toggle('on', i===j); });
+        markers.forEach(function(m,j){ var e=m.getElement(); if (e) e.firstChild.classList.toggle('on', i===j); });
+        if (markers[i]) { map.flyTo(markers[i].getLatLng(), Math.max(map.getZoom(), 11), { duration: 0.8 }); markers[i].openPopup(); }
+      }
+      function init(){
+        map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, detectRetina: true, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' }).addTo(map);
+        /* Place names are real text (crisp on every screen) instead of Esri's blurry label tiles. */
+        [
+          ['Traverse City', 44.776, -85.622, 'city'],
+          ['West Bay', 44.905, -85.585, 'water'],
+          ['East Bay', 44.860, -85.445, 'water'],
+          ['Old Mission Peninsula', 44.872, -85.512, 'area'],
+          ['Suttons Bay', 44.977, -85.651, 'town'],
+          ['Elk Rapids', 44.896, -85.416, 'town'],
+          ['Acme', 44.773, -85.497, 'town'],
+          ['Interlochen', 44.645, -85.768, 'town'],
+          ['Kingsley', 44.585, -85.536, 'town']
+        ].forEach(function (l) {
+          L.marker([l[1], l[2]], { interactive: false, keyboard: false, zIndexOffset: -1000,
+            icon: L.divIcon({ className: 'map-place-icon', iconSize: null, html: '<span class="map-place map-place-' + l[3] + '">' + l[0] + '</span>' })
+          }).addTo(map);
+        });
+        PINS.forEach(function(p,i){
+          var icon = L.divIcon({ className:'', html:'<div class="odc-pin"><span>'+(i+1)+'</span></div>', iconSize:[32,32], iconAnchor:[16,32], popupAnchor:[0,-30] });
+          var html = '<div class="odc-pop">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<b>'+esc(p.n)+'</b><small>'+esc(p.place)+'</small>'+(p.url?'<a href="'+esc(p.url)+'">View community &rarr;</a>':'<a href="experience.html#book">Ask us about it &rarr;</a>')+'</div>';
+          var m = L.marker([p.lat,p.lng], { icon: icon, title: p.n }).addTo(map).bindPopup(html);
+          m.on('click', function(){ buttons.forEach(function(b,j){ b.classList.toggle('on', i===j); }); });
+          markers.push(m);
+        });
+        map.fitBounds(L.latLngBounds(PINS.map(function(p){ return [p.lat,p.lng]; })), { padding: [48,48] });
+        /* Phones and tablets: one finger scrolls the page, two fingers move and zoom the map. */
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+          map.dragging.disable();
+          var frame = el.parentNode, hint = document.createElement('div'), flash = document.createElement('div'), ft;
+          hint.className = 'map-hint'; hint.textContent = 'Use two fingers to move the map'; frame.appendChild(hint);
+          flash.className = 'map-flash'; flash.textContent = 'Use two fingers to move the map'; frame.appendChild(flash);
+          el.addEventListener('touchmove', function(e){ if (e.touches.length === 1) { flash.classList.add('show'); clearTimeout(ft); ft = setTimeout(function(){ flash.classList.remove('show'); }, 1200); } }, { passive: true });
+          el.addEventListener('touchstart', function(e){ if (e.touches.length > 1) flash.classList.remove('show'); }, { passive: true });
+        }
+        buttons.forEach(function(b){ b.addEventListener('click', function(){ select(+b.dataset.pin); }); });
+      }
+      var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); load(init); } }, { rootMargin: '400px' });
+      io.observe(el);
+    })();
+  </script>
 </body>
 </html>
