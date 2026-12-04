@@ -91,6 +91,9 @@
 .mobile-menu.mm .mm-cta { border: 1px solid var(--dark, #1a1a1a); color: var(--dark, #1a1a1a); }
 
 /* Keep the menu button (and logo) above the open phone menu */
-body.menu-open .header { z-index: 1000; background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.menu-open .header { z-index: 1000 !important; background: var(--bg, #faf9f7) !important; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.menu-open .header .logo-img-light { display: none; }
 body.menu-open .header .logo-img-dark { display: block; filter: none; }
+body.menu-open .header .logo-img { display: block; }
+body.menu-open .header .logo-img-light { display: none !important; }
+body.menu-open .header .mobile-toggle span { background: var(--dark, #1a1a1a) !important; }

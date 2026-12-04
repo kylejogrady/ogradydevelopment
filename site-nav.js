@@ -93,6 +93,14 @@
     if (tg) tg.addEventListener('click', function () { setTimeout(syncColors, 0); setTimeout(syncColors, 400); });
     document.querySelectorAll('#mob-menu a').forEach(function (l) { l.addEventListener('click', function () { setTimeout(syncColors, 0); }); });
 
+    /* Keep the logo and the close (X) button on top of the open phone menu on every page */
+    var mm = document.getElementById('mob-menu');
+    if (mm && window.MutationObserver) {
+      var syncMenu = function () { document.body.classList.toggle('menu-open', mm.classList.contains('open')); syncColors(); };
+      new MutationObserver(syncMenu).observe(mm, { attributes: true, attributeFilter: ['class'] });
+      syncMenu();
+    }
+
     /* Calls from the header count as leads in Analytics */
     document.querySelectorAll('a[href^="tel:"]').forEach(function (l) {
       l.addEventListener('click', function () {
