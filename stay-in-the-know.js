@@ -45,8 +45,6 @@
   var COMMUNITY_BY_PAGE = {
     'victoria-farms': 'Victoria Farms',
     'peninsula-shores': 'Peninsula Shores',
-    'ps13': 'Peninsula Shores',
-    'ps39': 'Peninsula Shores',
     'brook-valley': 'Brook Valley',
     'westacres': 'Westacres'
   };
