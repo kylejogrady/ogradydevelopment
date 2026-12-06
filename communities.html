@@ -401,6 +401,7 @@
           </div>
           <div class="nav-col"><div class="nav-col-label">Find a Home</div>
             <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+            <a href="jackson-residence.html">Jackson Residence<small>New construction on Elk Lake</small></a>
             <a href="communities.html">All Communities<small>See them all on the map</small></a>
             <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
           </div>
@@ -446,6 +447,7 @@
           <a href="brook-valley.html">Brook Valley<small>Long Lake Township</small></a>
           <div class="mm-sub-label">Find a Home</div>
           <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
+          <a href="jackson-residence.html">Jackson Residence<small>New construction on Elk Lake</small></a>
           <a href="communities.html">All Communities<small>See them all on the map</small></a>
           <a href="sell-land.html">Sell Your Land<small>We buy residential land</small></a>
         </div>
@@ -482,7 +484,7 @@
         </div>
         <div class="hero-right h-anim h-d3">
           <div class="rule"></div>
-          <p class="t-body">Five O&rsquo;Grady communities across Grand Traverse &mdash; from bayfront homes on Old Mission Peninsula to acreage on the west side of Traverse City.</p>
+          <p class="t-body">Five O&rsquo;Grady communities across Northern Michigan &mdash; from bayfront homes on Old Mission Peninsula to acreage on the west side of Traverse City.</p>
         </div>
         </div>
       </div>
@@ -495,16 +497,17 @@
       <div class="map-copy">
         <div class="fade-up" style="display:flex;align-items:center;gap:14px;"><div class="rule"></div><span class="t-label">The Map</span></div>
         <h2 class="t-lg fade-up delay-1">Five Communities.<br><em>One Standard.</em></h2>
-        <p class="map-lede fade-up delay-2">Every home in these communities is built by O&rsquo;Grady Development. Tap a community to see where it sits, then explore the homes available there and what&rsquo;s coming next.</p>
+        <p class="map-lede fade-up delay-2">Every home in these communities is built by O&rsquo;Grady Development, along with the Jackson Residence on Elk Lake. Tap a pin to see where it sits, then explore the homes available there and what&rsquo;s coming next.</p>
         <ol class="map-list fade-up delay-2">
           <li><button type="button" data-pin="0"><span class="map-n">1</span><span><b>Peninsula Shores</b>Old Mission Peninsula</span></button></li>
           <li><button type="button" data-pin="1"><span class="map-n">2</span><span><b>Victoria Farms</b>East Bay Township</span></button></li>
           <li><button type="button" data-pin="2"><span class="map-n">3</span><span><b>Westacres</b>Long Lake Township</span></button></li>
           <li><button type="button" data-pin="3"><span class="map-n">4</span><span><b>Brook Valley</b>Long Lake Township</span></button></li>
           <li><button type="button" data-pin="4"><span class="map-n">5</span><span><b>Pinecliff</b>Garfield Township</span></button></li>
+          <li><button type="button" data-pin="5"><span class="map-n">6</span><span><b>Jackson Residence</b>Elk Lake &middot; Elk Rapids</span></button></li>
         </ol>
       </div>
-      <div class="map-frame fade-up delay-1"><div id="odc-map" role="region" aria-label="Map of O'Grady Development communities around Traverse City"></div></div>
+      <div class="map-frame fade-up delay-1"><div id="odc-map" role="region" aria-label="Map of O'Grady Development communities and homes in Northern Michigan"></div></div>
     </div>
   </section>
 
@@ -794,7 +797,8 @@
         { n:'Victoria Farms', place:'East Bay Township', lat:44.675650, lng:-85.556676, url:'victoria-farms.html', img:'images/communities/main-community-images/victoria-farms-community.jpg' },
         { n:'Westacres', place:'Long Lake Township', lat:44.774465, lng:-85.762379, url:'westacres.html', img:'images/communities/main-community-images/westacres-road.jpg' },
         { n:'Brook Valley', place:'Long Lake Township', lat:44.759304, lng:-85.701511, url:'brook-valley.html', img:'images/communities/brook-valley/brook-valley-hero.jpg' },
-        { n:'Pinecliff', place:'Garfield Township', lat:44.734749, lng:-85.628854, url:'pinecliff.html', img:'images/communities/pinecliff/pinecliff-card.jpg' }
+        { n:'Pinecliff', place:'Garfield Township', lat:44.734749, lng:-85.628854, url:'pinecliff.html', img:'images/communities/pinecliff/pinecliff-card.jpg' },
+        { n:'Jackson Residence', place:'Elk Lake \u00b7 Elk Rapids', lat:44.8838, lng:-85.3990, url:'jackson-residence.html', img:'images/jackson-residence/jackson-card.jpg', cta:'View home' }
       ];
       var buttons = document.querySelectorAll('.map-list button'), markers = [], map;
       function load(cb){
@@ -818,7 +822,7 @@
           ['East Bay', 44.860, -85.445, 'water'],
           ['Old Mission Peninsula', 44.872, -85.512, 'area'],
           ['Suttons Bay', 44.977, -85.651, 'town'],
-          ['Elk Rapids', 44.896, -85.416, 'town'],
+          ['Elk Rapids', 44.915, -85.418, 'town'],
           ['Acme', 44.773, -85.497, 'town'],
           ['Interlochen', 44.645, -85.768, 'town'],
           ['Kingsley', 44.585, -85.536, 'town']
@@ -829,7 +833,7 @@
         });
         PINS.forEach(function(p,i){
           var icon = L.divIcon({ className:'', html:'<div class="odc-pin"><span>'+(i+1)+'</span></div>', iconSize:[32,32], iconAnchor:[16,32], popupAnchor:[0,-30] });
-          var html = '<div class="odc-pop">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<b>'+esc(p.n)+'</b><small>'+esc(p.place)+'</small>'+(p.url?'<a href="'+esc(p.url)+'">View community &rarr;</a>':'<a href="experience.html#book">Ask us about it &rarr;</a>')+'</div>';
+          var html = '<div class="odc-pop">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<b>'+esc(p.n)+'</b><small>'+esc(p.place)+'</small>'+(p.url?'<a href="'+esc(p.url)+'">'+(p.cta||'View community')+' &rarr;</a>':'<a href="experience.html#book">Ask us about it &rarr;</a>')+'</div>';
           var m = L.marker([p.lat,p.lng], { icon: icon, title: p.n }).addTo(map).bindPopup(html);
           m.on('click', function(){ buttons.forEach(function(b,j){ b.classList.toggle('on', i===j); }); });
           markers.push(m);
