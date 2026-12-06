@@ -79,12 +79,7 @@
     }
     /* ── Sold: dim the whole card and stamp a centered SOLD label ── */
     .prop-card[data-status="sold"] { position: relative; }
-    .prop-card[data-status="sold"]::before {
-      content: ''; position: absolute; inset: 0; z-index: 5;
-      background: rgba(20,18,16,0.35); pointer-events: none;
-      transition: background 0.4s;
-    }
-    .prop-card[data-status="sold"]:hover::before { background: rgba(20,18,16,0.28); }
+    /* No dim overlay on the Recently Sold page — SOLD stamp only */
     .prop-card[data-status="sold"] .prop-card-img::after {
       content: 'Sold'; position: absolute; top: 50%; left: 50%; z-index: 6;
       transform: translate(-50%, -50%); pointer-events: none;
