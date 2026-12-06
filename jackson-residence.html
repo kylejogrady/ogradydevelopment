@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The Jackson Residence | New Construction on Elk Lake, Elk Rapids — O'Grady Development Co.</title>
-  <meta name="description" content="The Jackson Residence: a new O'Grady Development home planned for a 0.75-acre homesite with about 105 feet of private Elk Lake frontage at 119 Jackson Road, Elk Rapids, Michigan. Inquire to learn more.">
+  <meta name="description" content="The Jackson Residence: a new 4-bedroom, 4.5-bath O'Grady Development home with 4,754 total sq ft on a 0.75-acre homesite with about 105 feet of private Elk Lake frontage at 119 Jackson Road, Elk Rapids, Michigan. $4,500,000.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://www.ogradydevelopment.com/jackson-residence.html">
   <meta property="og:type"        content="website">
   <meta property="og:title"       content="The Jackson Residence | New Construction on Elk Lake — O'Grady Development Co.">
-  <meta property="og:description" content="A new O'Grady home planned for a private Elk Lake homesite in Elk Rapids, Michigan.">
+  <meta property="og:description" content="A new 4-bedroom, 4.5-bath O'Grady home on private Elk Lake frontage in Elk Rapids, Michigan. $4,500,000.">
   <meta property="og:url"         content="https://www.ogradydevelopment.com/jackson-residence.html">
-  <meta property="og:image"       content="https://www.ogradydevelopment.com/images/jackson-residence/jackson-rendering-front.jpg">
+  <meta property="og:image"       content="https://www.ogradydevelopment.com/images/jackson-residence/jackson-exterior-day.jpg">
   <meta property="og:site_name"   content="O'Grady Development Co.">
   <meta name="robots" content="index, follow">
 
@@ -23,9 +23,12 @@
     "@context": "https://schema.org",
     "@type": "SingleFamilyResidence",
     "name": "The Jackson Residence",
-    "description": "New construction by O'Grady Development planned for a 0.75-acre homesite with private Elk Lake frontage in Elk Rapids, Michigan.",
+    "description": "New construction by O'Grady Development: 4 bedrooms, 4.5 baths and 4,754 total square feet on a 0.75-acre homesite with private Elk Lake frontage in Elk Rapids, Michigan.",
     "address": { "@type": "PostalAddress", "streetAddress": "119 Jackson Road", "addressLocality": "Elk Rapids", "addressRegion": "MI", "postalCode": "49629", "addressCountry": "US" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 44.8838, "longitude": -85.3990 }
+    "geo": { "@type": "GeoCoordinates", "latitude": 44.8838, "longitude": -85.3990 },
+    "numberOfRooms": "4",
+    "floorSize": { "@type": "QuantitativeValue", "value": 4754, "unitCode": "FTK" },
+    "offers": { "@type": "Offer", "price": "4500000", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
   }
   </script>
 
@@ -424,6 +427,34 @@
       .lightbox-caption { white-space: normal; width: 90%; bottom: 56px; }
       .hero-toggle { right: 16px; bottom: 16px; }
     }
+
+    /* Floor plans */
+    .plans-section { padding: 120px 0; background: var(--bg); border-top: 1px solid rgba(0,0,0,0.06); scroll-margin-top: 120px; }
+    .plans-head { display: flex; flex-direction: column; gap: 18px; margin-bottom: 48px; }
+    .plans-tabs { display: flex; border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 40px; }
+    .plans-tab { background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 14px 0 16px; margin-right: 40px; cursor: pointer; text-align: left; font-family: var(--display); font-size: 22px; font-weight: 400; color: rgba(0,0,0,0.4); transition: color .25s, border-color .25s; }
+    .plans-tab small { display: block; font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+    .plans-tab:hover { color: var(--dark); }
+    .plans-tab.on { color: var(--dark); border-bottom-color: var(--gold); }
+    .plans-panel { display: none; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: start; }
+    .plans-panel.on { display: grid; }
+    .plans-img { display: block; width: 100%; background: #fff; border: 1px solid rgba(0,0,0,0.07); padding: 24px; cursor: zoom-in; }
+    .plans-img img { width: 100%; height: auto; max-height: 760px; object-fit: contain; margin: 0 auto; }
+    .plans-notes { position: sticky; top: 150px; }
+    .plans-notes-title { font-family: var(--display); font-size: 28px; font-weight: 300; padding-bottom: 16px; border-bottom: 1px solid rgba(184,168,138,0.4); margin-bottom: 8px; }
+    .plans-notes ul { list-style: none; }
+    .plans-notes li { font-family: var(--body); font-size: 12.5px; font-weight: 300; color: var(--text); line-height: 1.6; padding: 12px 0 12px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); position: relative; }
+    .plans-notes li::before { content: ''; position: absolute; left: 0; top: 19px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    .plans-note { font-family: var(--body); font-size: 10.5px; font-weight: 300; color: rgba(0,0,0,0.4); margin-top: 28px; }
+    .lightbox-img.plan { background: #fff; padding: 16px; }
+    .lightbox-img { max-height: 80vh; margin-top: -28px; }
+    @media (max-width: 1100px) { .plans-panel { grid-template-columns: 1fr; gap: 32px; } .plans-notes { position: static; } }
+    @media (max-width: 768px) {
+      .plans-section { padding: 72px 0; }
+      .plans-tab { font-size: 16px; margin-right: 18px; }
+      .plans-tab small { font-size: 8px; letter-spacing: 1px; }
+      .plans-img { padding: 10px; }
+    }
   </style>
   <style id="og-nav-breakpoint">
     /* Switch to the menu button below 1180px so the 7-link header never wraps (tablets, small laptops). */
@@ -545,13 +576,14 @@
         </div>
         <h1 class="hero-address h-anim h-d2">The Jackson<br><em>Residence.</em></h1>
         <div class="hero-specs h-anim h-d3">
-          <div class="hero-spec"><div class="hero-spec-val">Elk Lake</div><div class="hero-spec-lbl">Private Waterfront</div></div>
-          <div class="hero-spec"><div class="hero-spec-val">&plusmn; 105 Ft</div><div class="hero-spec-lbl">Frontage</div></div>
-          <div class="hero-spec"><div class="hero-spec-val">.75 Ac</div><div class="hero-spec-lbl">Homesite</div></div>
-          <div class="hero-spec"><div class="hero-spec-val">New Build</div><div class="hero-spec-lbl">By O&rsquo;Grady</div></div>
+          <div class="hero-spec"><div class="hero-spec-val">4 Beds</div><div class="hero-spec-lbl">Bedrooms</div></div>
+          <div class="hero-spec"><div class="hero-spec-val">4.5 Baths</div><div class="hero-spec-lbl">Bathrooms</div></div>
+          <div class="hero-spec"><div class="hero-spec-val">4,754 SF</div><div class="hero-spec-lbl">Total Sq Ft</div></div>
+          <div class="hero-spec"><div class="hero-spec-val">&plusmn; 105 Ft</div><div class="hero-spec-lbl">Elk Lake Frontage</div></div>
         </div>
       </div>
       <div class="hero-right h-anim h-d3">
+        <div class="hero-price">$4,500,000</div>
         <p class="hero-lede">A new O&rsquo;Grady home, designed for one private homesite on the clear water of Elk Lake. Get involved early and make it yours.</p>
         <a href="#inquire" class="btn btn-white">Inquire About This Home</a>
         <a href="for-sale.html" class="hero-sub-link">&larr; All Homes for Sale</a>
@@ -562,17 +594,18 @@
   <!-- ═══ QUICK STATS BAR ════════════════════════════ -->
   <div class="stats-bar">
     <div class="stats-bar-inner">
-      <div class="stat-cell"><div class="stat-val sm">Elk Lake</div><div class="stat-lbl">Private Waterfront</div></div>
-      <div class="stat-cell"><div class="stat-val">&plusmn; 105&prime;</div><div class="stat-lbl">Lake Frontage</div></div>
+      <div class="stat-cell"><div class="stat-val">$4,500,000</div><div class="stat-lbl">Price</div></div>
+      <div class="stat-cell"><div class="stat-val">4,754</div><div class="stat-lbl">Total Sq Ft</div></div>
+      <div class="stat-cell"><div class="stat-val">4 / 4.5</div><div class="stat-lbl">Beds / Baths</div></div>
+      <div class="stat-cell"><div class="stat-val">&plusmn; 105&prime;</div><div class="stat-lbl">Elk Lake Frontage</div></div>
       <div class="stat-cell"><div class="stat-val">.75 ac</div><div class="stat-lbl">Homesite</div></div>
-      <div class="stat-cell"><div class="stat-val sm">Private Road</div><div class="stat-lbl">Six Homes Total</div></div>
-      <div class="stat-cell"><div class="stat-val sm">Walk to Town</div><div class="stat-lbl">Downtown Elk Rapids</div></div>
     </div>
   </div>
 
   <!-- ═══ STICKY BAR ════════════════════════════════ -->
   <div class="sticky-bar">
     <div class="sticky-bar-address">The Jackson Residence &middot; 119 Jackson Road, Elk Rapids, MI 49629</div>
+    <div class="sticky-bar-price">$4,500,000</div>
     <div class="sticky-bar-actions">
       <a href="tel:+12314999999" class="sticky-btn sticky-btn-gold">231.499.9999</a>
       <a href="#inquire" class="sticky-btn sticky-btn-dark">Inquire</a>
@@ -582,14 +615,14 @@
   <!-- ═══ PHOTO GALLERY ══════════════════════════════ -->
   <div class="gallery-section">
     <div class="gallery-main gallery-trigger" onclick="openLightbox(0)">
-      <img src="images/jackson-residence/jackson-rendering-front.jpg" alt="Rendering of the Jackson Residence from above, with Elk Lake behind it" decoding="async">
+      <img src="images/jackson-residence/jackson-exterior-evening.jpg" alt="The front of the Jackson Residence at dusk, with Elk Lake beyond" decoding="async">
       <div class="gallery-main-overlay">View All Images &rarr;</div>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(1)"><img src="images/jackson-residence/jackson-rendering-lakeside-thumb.jpg" alt="Rendering of the lake side of the home" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(4)"><img src="images/jackson-residence/jackson-homesite-outline-thumb.jpg" alt="The homesite outlined on an aerial photo of Elk Lake" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(5)"><img src="images/jackson-residence/jackson-sunrise-thumb.jpg" alt="Sunrise over Elk Lake from the homesite" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(8)"><img src="images/jackson-residence/jackson-elk-lake-thumb.jpg" alt="Boats on Elk Lake on a summer day" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(1)"><img src="images/jackson-residence/jackson-exterior-day-thumb.jpg" alt="The front of the Jackson Residence in daylight" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(2)"><img src="images/jackson-residence/jackson-homesite-outline-thumb.jpg" alt="The homesite outlined on an aerial photo of Elk Lake" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(3)"><img src="images/jackson-residence/jackson-sunrise-thumb.jpg" alt="Sunrise over Elk Lake from the homesite" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(6)"><img src="images/jackson-residence/jackson-elk-lake-thumb.jpg" alt="Boats on Elk Lake on a summer day" loading="lazy" decoding="async"></div>
     </div>
   </div>
 
@@ -601,27 +634,92 @@
           <span class="t-label">The Opportunity</span>
           <h2 class="t-lg">New Construction<br>on Elk Lake.</h2>
           <div class="rule"></div>
-          <p class="t-body">The Jackson Residence is a new O&rsquo;Grady home planned for a 0.75-acre homesite with about 105 feet of private frontage on Elk Lake, one of Northern Michigan&rsquo;s clearest and most sought-after lakes. It sits on Jackson Road, a quiet private road shared with only five other homes, within walking distance of downtown Elk Rapids.</p>
+          <p class="t-body">The Jackson Residence is a new four-bedroom O&rsquo;Grady home with 4,754 finished square feet, planned for a 0.75-acre homesite with about 105 feet of private frontage on Elk Lake, one of Northern Michigan&rsquo;s clearest and most sought-after lakes. It sits on Jackson Road, a quiet private road shared with only five other homes, within walking distance of downtown Elk Rapids.</p>
+          <p class="t-body">The main level opens from the kitchen and dining room into a great room with a gas fireplace and a covered lanai, with the primary suite on the same floor. Upstairs, a loft with its own kitchenette and fireplace sits between two more bedroom suites. The finished lower level adds a recreation room, a fitness room and a fourth bedroom.</p>
           <p class="t-body">Because the home is still ahead of us, you have the chance to get involved early: personalize it from our curated selections, built to the same standard as every O&rsquo;Grady home.</p>
           <blockquote class="pull">Waterfront like this rarely comes to market, and new construction on it even less.</blockquote>
           <a href="#inquire" class="btn btn-dark" style="align-self:flex-start;">Inquire About This Home</a>
         </div>
         <div class="overview-right fade-up delay-2">
           <div class="detail-grid">
+            <div class="detail-item"><div class="detail-label">Price</div><div class="detail-val">$4,500,000</div></div>
+            <div class="detail-item"><div class="detail-label">Total Sq Ft</div><div class="detail-val">4,754</div></div>
+            <div class="detail-item"><div class="detail-label">First Floor</div><div class="detail-val">1,950 Sq Ft</div></div>
+            <div class="detail-item"><div class="detail-label">Second Floor</div><div class="detail-val">1,548 Sq Ft</div></div>
+            <div class="detail-item"><div class="detail-label">Finished Lower Level</div><div class="detail-val">1,256 Sq Ft</div></div>
+            <div class="detail-item"><div class="detail-label">Above Grade</div><div class="detail-val">3,498 Sq Ft</div></div>
+            <div class="detail-item"><div class="detail-label">Bedrooms</div><div class="detail-val">4</div></div>
+            <div class="detail-item"><div class="detail-label">Bathrooms</div><div class="detail-val">4.5</div></div>
+            <div class="detail-item"><div class="detail-label">Frontage</div><div class="detail-val">&plusmn; 105 Ft on Elk Lake</div></div>
+            <div class="detail-item"><div class="detail-label">Homesite</div><div class="detail-val">0.75 Acres</div></div>
             <div class="detail-item"><div class="detail-label">Address</div><div class="detail-val">119 Jackson Road</div></div>
             <div class="detail-item"><div class="detail-label">Town</div><div class="detail-val">Elk Rapids, MI 49629</div></div>
-            <div class="detail-item"><div class="detail-label">Lake</div><div class="detail-val">Elk Lake</div></div>
-            <div class="detail-item"><div class="detail-label">Frontage</div><div class="detail-val">&plusmn; 105 Ft, Private</div></div>
-            <div class="detail-item"><div class="detail-label">Homesite</div><div class="detail-val">0.75 Acres</div></div>
             <div class="detail-item"><div class="detail-label">Road</div><div class="detail-val">Private, Six Homes</div></div>
             <div class="detail-item"><div class="detail-label">Association</div><div class="detail-val">None</div></div>
-            <div class="detail-item"><div class="detail-label">County</div><div class="detail-val">Antrim</div></div>
             <div class="detail-item"><div class="detail-label">School District</div><div class="detail-val">Elk Rapids Schools</div></div>
             <div class="detail-item"><div class="detail-label">Builder</div><div class="detail-val">O&rsquo;Grady Development</div></div>
           </div>
-          <p class="t-body" style="font-size:12px;line-height:1.9;">Home details, pricing and timing are shared in conversation. <a href="#inquire" style="color:var(--dark);border-bottom:1px solid var(--gold);">Ask us about them &rarr;</a></p>
+          <a href="#floor-plans" class="btn btn-dark" style="align-self:flex-start;">See the Floor Plans</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ FLOOR PLANS ═════════════════════════════ -->
+  <section class="plans-section" id="floor-plans">
+    <div class="wrap">
+      <div class="plans-head fade-up">
+        <span class="t-label">Floor Plans</span>
+        <h2 class="t-lg">Three Levels,<br>4,754 Square Feet.</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="plans-tabs fade-up" role="tablist" aria-label="Floor plan levels">
+        <button type="button" class="plans-tab on" role="tab" aria-selected="true" data-plan="0">Main Level<small>1,950 sq ft</small></button>
+        <button type="button" class="plans-tab" role="tab" aria-selected="false" data-plan="1">Upper Level<small>1,548 sq ft</small></button>
+        <button type="button" class="plans-tab" role="tab" aria-selected="false" data-plan="2">Lower Level<small>1,256 sq ft finished</small></button>
+      </div>
+      <div class="plans-body fade-up">
+        <div class="plans-panel on" data-panel="0">
+          <button type="button" class="plans-img" onclick="openLightbox(7)" aria-label="Enlarge the main level floor plan"><img src="images/jackson-residence/jackson-plan-main.jpg" alt="Main level floor plan: kitchen, dining, great room, primary suite, covered lanai, foyer, family entry and garage" loading="lazy" decoding="async"></button>
+          <div class="plans-notes">
+            <div class="plans-notes-title">Main Level</div>
+            <ul>
+              <li>Kitchen with island and walk-in pantry, 15&prime; &times; 20&prime;</li>
+              <li>Dining room, 10&prime; &times; 20&prime;</li>
+              <li>Great room with gas fireplace and built-ins, 17&prime; &times; 19&prime;9&Prime;</li>
+              <li>Covered lanai, 16&prime; &times; 14&prime;</li>
+              <li>Primary suite with walk-in closet and spa bath</li>
+              <li>Powder room and family entry with laundry</li>
+              <li>Attached garage, 24&prime; &times; 43&prime;</li>
+            </ul>
+          </div>
+        </div>
+        <div class="plans-panel" data-panel="1">
+          <button type="button" class="plans-img" onclick="openLightbox(8)" aria-label="Enlarge the upper level floor plan"><img src="images/jackson-residence/jackson-plan-upper.jpg" alt="Upper level floor plan: loft with kitchenette and fireplace, bedrooms two and three with their own baths" loading="lazy" decoding="async"></button>
+          <div class="plans-notes">
+            <div class="plans-notes-title">Upper Level</div>
+            <ul>
+              <li>Loft with gas fireplace and kitchenette</li>
+              <li>Bedroom 2 with walk-in closet and private bath</li>
+              <li>Bedroom 3 with walk-in closet and private bath</li>
+              <li>Linen storage</li>
+            </ul>
+          </div>
+        </div>
+        <div class="plans-panel" data-panel="2">
+          <button type="button" class="plans-img" onclick="openLightbox(9)" aria-label="Enlarge the lower level floor plan"><img src="images/jackson-residence/jackson-plan-lower.jpg" alt="Lower level floor plan: recreation room, fitness room, bedroom four with bath, and storage" loading="lazy" decoding="async"></button>
+          <div class="plans-notes">
+            <div class="plans-notes-title">Lower Level</div>
+            <ul>
+              <li>Recreation room with wet bar, 23&prime; &times; 22&prime;5&Prime;</li>
+              <li>Fitness room, 14&prime;5&Prime; &times; 20&prime;5&Prime;</li>
+              <li>Bedroom 4 with its own bath</li>
+              <li>Two storage and mechanical rooms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="plans-note fade-up">Plans, dimensions and square footage are approximate and subject to change.</p>
     </div>
   </section>
 
@@ -829,23 +927,26 @@
     }));
 
     // Lightbox: [image, caption]
-    const R = 'Rendering \u00b7 Subject to change';
+    const E = 'Exterior design \u00b7 Final home may vary';
+    const P = 'Approximate and subject to change';
     const galleryImages = [
-      ['images/jackson-residence/jackson-rendering-front.jpg', R],
-      ['images/jackson-residence/jackson-rendering-lakeside.jpg', R],
-      ['images/jackson-residence/jackson-rendering-cedar.jpg', R],
-      ['images/jackson-residence/jackson-rendering-entry.jpg', R],
+      ['images/jackson-residence/jackson-exterior-evening.jpg', E],
+      ['images/jackson-residence/jackson-exterior-day.jpg', E],
       ['images/jackson-residence/jackson-homesite-outline.jpg', 'The homesite, outlined'],
       ['images/jackson-residence/jackson-sunrise.jpg', 'Sunrise over Elk Lake'],
       ['images/jackson-residence/jackson-aerial-morning.jpg', 'Jackson Road on Elk Lake'],
       ['images/jackson-residence/jackson-aerial-overhead.jpg', 'The homesite from above'],
-      ['images/jackson-residence/jackson-elk-lake.jpg', 'Elk Lake']
+      ['images/jackson-residence/jackson-elk-lake.jpg', 'Elk Lake'],
+      ['images/jackson-residence/jackson-plan-main.jpg', 'Main level \u00b7 1,950 sq ft \u00b7 ' + P],
+      ['images/jackson-residence/jackson-plan-upper.jpg', 'Upper level \u00b7 1,548 sq ft \u00b7 ' + P],
+      ['images/jackson-residence/jackson-plan-lower.jpg', 'Lower level \u00b7 1,256 sq ft finished \u00b7 ' + P]
     ];
     let currentIdx = 0;
     function showLightbox() {
       const g = galleryImages[currentIdx];
       const img = document.getElementById('lightbox-img');
       img.src = g[0]; img.alt = g[1];
+      img.classList.toggle('plan', g[0].indexOf('-plan-') > -1);
       document.getElementById('lightbox-caption').textContent = g[1];
       document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + galleryImages.length;
     }
@@ -868,6 +969,13 @@
       if (e.key === 'ArrowLeft') lightboxNav(-1);
       if (e.key === 'ArrowRight') lightboxNav(1);
     });
+
+    // Floor plan tabs
+    document.querySelectorAll('.plans-tab').forEach(t => t.addEventListener('click', () => {
+      const i = t.dataset.plan;
+      document.querySelectorAll('.plans-tab').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      document.querySelectorAll('.plans-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === i));
+    }));
 
     // Inquiry form
     (function () {
