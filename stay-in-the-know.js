@@ -362,7 +362,7 @@
         root.classList.add('is-done');
         root.querySelector('.ogsk-body').scrollTop = 0;
       }).catch(function () {
-        err.innerHTML = 'We couldn’t send that just now. Please try again, or email <a href="mailto:Info@OGradyTeam.com">Info@OGradyTeam.com</a>.';
+        err.innerHTML = 'We couldn’t send that just now. Please try again, or email <a href="mailto:kyle@ogradyteam.com">kyle@ogradyteam.com</a>.';
         err.style.display = 'block';
       }).then(function () {
         btn.disabled = false; btn.textContent = property ? (modeOpts.button || 'Send my inquiry') : DEFAULTS.btn;
