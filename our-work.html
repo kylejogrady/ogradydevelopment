@@ -468,14 +468,16 @@
       </div>
     </div>
 
-    <!-- ROW 6: Redwood 40 | English Oak 60 -->
-    <div class="g-row">
+    <!-- ROW 6: English Oak full width. Redwood is hidden for now (Dec 2026): it's the same house as The Vantage (vantage.html).
+         To bring it back, change English Oak to g-60 and restore this tile before it:
       <div class="g-item g-40" onclick="openLightbox('Redwood')">
         <img src="images/our-work/redwood/redwood-1.jpg" alt="Redwood" loading="lazy">
         <div class="g-overlay"><div><div class="g-name">Redwood</div><div class="g-rule"></div></div></div>
         <div class="g-pill">View Gallery</div>
       </div>
-      <div class="g-item g-60" onclick="openLightbox('English Oak')">
+    -->
+    <div class="g-row">
+      <div class="g-item g-full" onclick="openLightbox('English Oak')">
         <img src="images/our-work/english-oak/english-oak-1.jpg" alt="English Oak" loading="lazy">
         <div class="g-overlay"><div><div class="g-name">English Oak</div><div class="g-rule"></div></div></div>
         <div class="g-pill">View Gallery</div>
@@ -633,7 +635,8 @@
       {src:'images/our-work/lakeside/lakeside-1b.JPG',home:'Lakeside'},
       ...[...Array(20)].map((_,i)=>({src:`images/our-work/lakeside/lakeside-${i+2}.JPG`,home:'Lakeside'})),
       // REDWOOD (13)
-      ...[...Array(13)].map((_,i)=>({src:`images/our-work/redwood/redwood-${i+1}.jpg`,home:'Redwood'})),
+      // (hidden for now, same house as The Vantage)
+      // ...[...Array(13)].map((_,i)=>({src:`images/our-work/redwood/redwood-${i+1}.jpg`,home:'Redwood'})),
       // SAILFISH (25 — includes 17a and 17b)
       ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,'17a','17b',18,19,20,21,22,23,24,25].map(n=>({src:`images/our-work/sailfish/sf-${n}.jpg`,home:'Sailfish'})),
       // SYCAMORE (20)
