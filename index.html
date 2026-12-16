@@ -739,17 +739,17 @@
     .xp-steps li { display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(0,0,0,0.1); font-family: var(--body); font-size: 12.5px; font-weight: 300; color: var(--text); line-height: 1.8; }
     .xp-steps span { font-family: var(--display); font-style: italic; font-size: 26px; color: var(--gold); line-height: 1; width: 34px; flex-shrink: 0; }
     .xp-steps b { display: block; font-family: var(--display); font-size: 21px; font-weight: 400; color: var(--dark); }
-    /* New office — coming soon */
-    .office-band { background: var(--warm); overflow: hidden; }
-    .office-grid { display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; }
-    .office-img { position: relative; min-height: 420px; }
-    .office-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-    .office-img small { position: absolute; left: 16px; bottom: 12px; font-family: var(--body); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
-    .office-copy { padding: 88px 64px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+    /* New office — coming soon (full-width banner) */
+    .office-band { background: var(--warm); }
+    .office-img { position: relative; width: 100%; aspect-ratio: 2576 / 1037; max-height: 760px; overflow: hidden; }
+    .office-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+    .office-img small { position: absolute; right: 18px; bottom: 14px; font-family: var(--body); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+    .office-copy { max-width: 1440px; margin: 0 auto; padding: 56px 64px 64px; display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 56px; align-items: end; }
+    .office-copy .t-lg { margin: 14px 0 0; }
     .office-copy .t-lg em { font-style: italic; color: var(--gold); }
-    .office-copy p { font-family: var(--body); font-size: 13.5px; font-weight: 300; line-height: 2; color: var(--text); max-width: 440px; margin: 0; }
-    .office-addr { font-family: var(--display); font-size: 21px; line-height: 1.5; color: var(--dark); font-style: normal; }
-    @media (max-width: 1000px) { .office-grid { grid-template-columns: 1fr; } .office-img { min-height: 280px; } .office-copy { padding: 56px 20px; } }
+    .office-copy p { font-family: var(--body); font-size: 13.5px; font-weight: 300; line-height: 2; color: var(--text); margin: 0; max-width: 460px; }
+    .office-addr { font-family: var(--display); font-size: 21px; line-height: 1.5; color: var(--dark); font-style: normal; white-space: nowrap; }
+    @media (max-width: 1000px) { .office-img { aspect-ratio: 16 / 9; } .office-copy { grid-template-columns: 1fr; gap: 20px; padding: 40px 20px 48px; } }
     @media (max-width: 1000px) { .xp-inner { grid-template-columns: 1fr; gap: 48px; padding: 0 20px; } .xp-band { padding: 72px 0; } }
 
     /* ─── SELL LAND CTA ──────────────────────────── */
@@ -1453,6 +1453,22 @@
     </div>
   </section>
 
+  <!-- ═══ NEW OFFICE — COMING SOON ═════════════════ -->
+  <section class="office-band" aria-label="New O'Grady Development office coming soon">
+    <div class="office-img">
+      <img src="images/home/new-office.jpg" alt="Rendering of the new O'Grady Development Company office at 1018 E. Eighth Street, Traverse City" loading="lazy">
+      <small>Rendering</small>
+    </div>
+    <div class="office-copy">
+      <div>
+        <div class="fade-up" style="display:flex;align-items:center;gap:14px;"><div class="rule"></div><span class="t-label">Coming Soon</span></div>
+        <h2 class="t-lg fade-up delay-1">Our new office,<br><em>now under construction.</em></h2>
+      </div>
+      <p class="fade-up delay-2">We&rsquo;re building a new home for O&rsquo;Grady Development Company in Traverse City &mdash; a place to sit down together, explore plans, and see what we&rsquo;re creating next.</p>
+      <address class="office-addr fade-up delay-3">1018 E. Eighth Street<br>Traverse City, MI 49686</address>
+    </div>
+  </section>
+
   <!-- ═══ MODEL HOME VIDEO ══════════════════════════ -->
   <section class="vt-band" aria-label="Victoria Farms model home video tour">
     <div class="vt-inner">
@@ -1648,22 +1664,6 @@
         <div class="fade-up delay-4">
           <a href="about.html" class="btn btn-gold">Meet the Team</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ NEW OFFICE — COMING SOON ═════════════════ -->
-  <section class="office-band" aria-label="New O'Grady Development office coming soon">
-    <div class="office-grid">
-      <div class="office-img">
-        <img src="images/home/new-office.jpg" alt="Rendering of the new O'Grady Development Company office at 1018 E. Eighth Street, Traverse City" loading="lazy">
-        <small>Rendering</small>
-      </div>
-      <div class="office-copy">
-        <div class="fade-up" style="display:flex;align-items:center;gap:14px;"><div class="rule"></div><span class="t-label">Coming Soon</span></div>
-        <h2 class="t-lg fade-up delay-1">Our new office,<br><em>now under construction.</em></h2>
-        <p class="fade-up delay-2">We&rsquo;re building a new home for O&rsquo;Grady Development Company in Traverse City &mdash; a place to sit down together, explore plans, and see what we&rsquo;re creating next.</p>
-        <address class="office-addr fade-up delay-3">1018 E. Eighth Street<br>Traverse City, MI 49686</address>
       </div>
     </div>
   </section>
