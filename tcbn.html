@@ -922,14 +922,16 @@
           var cards = doc.querySelectorAll('#listings-grid .prop-card[data-status="available"]');
           // TCBN page: skip the two Victoria Farms spec homes, list The Vantage first,
           // and show the Victoria Farms model home by its address.
-          var skip = ['vf19.html', 'vf1179.html'];
-          var list = Array.prototype.filter.call(cards, function(c){ return skip.indexOf(c.getAttribute('href')) === -1; });
-          list.sort(function(a, b){ return (b.getAttribute('href') === 'vantage.html') - (a.getAttribute('href') === 'vantage.html'); });
+          // Match by page name whether the link is written vf19.html, /vf19.html or /vf19 (Netlify pretty URLs).
+          function page(c){ return (c.getAttribute('href') || '').split(/[?#]/)[0].replace(/^.*\//, '').replace(/\.html$/, ''); }
+          var skip = ['vf19', 'vf1179'];
+          var list = Array.prototype.filter.call(cards, function(c){ return skip.indexOf(page(c)) === -1; });
+          list.sort(function(a, b){ return (page(b) === 'vantage') - (page(a) === 'vantage'); });
           if (!list.length) return;
           grid.innerHTML = '';
           list.forEach(function(c){
             var card = document.importNode(c, true);
-            if (card.getAttribute('href') === 'victoria-farms.html') {
+            if (page(card) === 'victoria-farms') {
               var addr = card.querySelector('.prop-address');
               if (addr) addr.innerHTML = '1198 Victoria Farms Drive<br><span style="font-family:var(--body);font-size:11px;font-weight:300;color:var(--text);">Victoria Farms &middot; East Bay Township, Traverse City MI</span>';
               var desc = card.querySelector('.prop-desc');
