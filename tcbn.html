@@ -690,26 +690,25 @@
   <section class="x-section warm" id="book">
     <div class="wrap x-consult">
       <div class="fade-up">
-        <span class="t-label">Your Conversation</span>
+        <span class="t-label">Real Estate Consultation</span>
         <h2 class="t-lg" style="margin-top:18px;">20 Minutes.<br>No Pressure.</h2>
         <div class="rule" style="margin-top:22px;"></div>
-        <p class="t-body" style="margin-top:22px;max-width:480px;">It&rsquo;s a conversation, not a sales pitch. Here&rsquo;s what we&rsquo;ll cover:</p>
+        <p class="t-body" style="margin-top:22px;max-width:480px;">Whether you&rsquo;re buying, selling or just starting to think about a move in Northern Michigan, it starts with a conversation, not a sales pitch. Here&rsquo;s what we&rsquo;ll cover:</p>
         <div class="x-cover">
-          <div><span>i.</span><p><strong>What you&rsquo;re picturing</strong>The home, the setting and the timing that fit your life.</p></div>
-          <div><span>ii.</span><p><strong>What&rsquo;s available</strong>Homes at every stage, from move-in ready to just getting started, and the communities they&rsquo;re in.</p></div>
-          <div><span>iii.</span><p><strong>How it works with us</strong>The O&rsquo;Grady Standard, selections, and what to expect along the way.</p></div>
-          <div><span>iv.</span><p><strong>A clear next step</strong>A homesite walk, a model home tour or a design meeting, if it&rsquo;s a fit.</p></div>
+          <div><span>i.</span><p><strong>What you&rsquo;re planning</strong>Buying, selling or both, and the timing that fits your life.</p></div>
+          <div><span>ii.</span><p><strong>The market right now</strong>What homes are selling for in the areas you&rsquo;re considering, and what that means for you.</p></div>
+          <div><span>iii.</span><p><strong>Your options</strong>Existing homes, new construction or listing your current home, and how each one works.</p></div>
+          <div><span>iv.</span><p><strong>A clear next step</strong>A pricing review, a few showings or a plan to sell, if it&rsquo;s a fit.</p></div>
         </div>
         <div class="x-meet">
           <span class="t-label">Who You&rsquo;ll Meet</span>
-          <p>Kyle O&rsquo;Grady, of the O&rsquo;Grady family, and one of our Sales Partners. If an O&rsquo;Grady home isn&rsquo;t the right fit, our Sales Partner can still help you find the home that is.</p>
+          <p>Kyle O&rsquo;Grady or a member of the Live Traverse City Real Estate Team. We&rsquo;ll help whether you&rsquo;re buying, selling or considering a new O&rsquo;Grady home.</p>
         </div>
       </div>
 
       <div class="x-book fade-up delay-1">
         <span class="t-label">Start a Conversation</span>
         <h3 class="t-lg" style="font-size:clamp(28px,3vw,38px);margin-top:12px;">Tell us a little<br>about yourself.</h3>
-        <div class="x-price">O&rsquo;Grady homes start in the <em>high $900Ks</em></div>
         <form id="consult-form" name="consultation-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
           <input type="hidden" name="form-name" value="consultation-request">
           <input type="hidden" name="source" value="Print Ad - TC Business News">
@@ -722,22 +721,23 @@
             <div class="form-group"><label class="form-label" for="cx-email">Email</label><input class="form-input" type="email" id="cx-email" name="email" required autocomplete="email"></div>
             <div class="form-group"><label class="form-label" for="cx-phone">Phone</label><input class="form-input" type="tel" id="cx-phone" name="phone" required autocomplete="tel"></div>
           </div>
-          <div class="form-group"><label class="form-label" for="cx-community">Which community interests you?</label>
-            <select class="form-select" id="cx-community" name="community" required><option value="">Choose one</option><option>Victoria Farms</option><option>Westacres</option><option>Brook Valley</option><option>Peninsula Shores</option><option>Not sure yet</option></select></div>
+          <div class="form-group"><label class="form-label" for="cx-community">What can we help with?</label>
+            <!-- name stays "community" so the existing consultation-request Zap keeps mapping it -->
+            <select class="form-select" id="cx-community" name="community" required><option value="">Choose one</option><option>Buying a home</option><option>Selling a home</option><option>Buying and selling</option><option>A new O&rsquo;Grady home</option><option>Just exploring</option></select></div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label" for="cx-timeline">When are you hoping to move?</label>
+            <div class="form-group"><label class="form-label" for="cx-timeline">What&rsquo;s your timeline?</label>
               <select class="form-select" id="cx-timeline" name="timeline" required><option value="">Choose one</option><option>Within 6 months</option><option>6 to 12 months</option><option>12 to 24 months</option><option>Just exploring</option></select></div>
-            <div class="form-group"><label class="form-label" for="cx-range">Price range you&rsquo;re considering</label>
-              <select class="form-select" id="cx-range" name="price_range" required><option value="">Choose one</option><option>$900K to $1M</option><option>$1M to $1.5M</option><option>$1.5M to $2M</option><option>$2M+</option></select></div>
+            <div class="form-group"><label class="form-label" for="cx-range">Price range</label>
+              <select class="form-select" id="cx-range" name="price_range" required><option value="">Choose one</option><option>Under $500K</option><option>$500K to $750K</option><option>$750K to $1M</option><option>$1M to $1.5M</option><option>$1.5M to $2M</option><option>$2M+</option><option>Not sure yet</option></select></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label class="form-label" for="cx-purchase">How do you plan to purchase?</label>
-              <select class="form-select" id="cx-purchase" name="purchase_method" required><option value="">Choose one</option><option>Cash</option><option>Pre-approved for a mortgage</option><option>Need to sell a current home first</option><option>Still exploring financing</option></select></div>
-            <div class="form-group"><label class="form-label" for="cx-other">Also looking at other homes?</label>
-              <select class="form-select" id="cx-other" name="other_homes"><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+              <select class="form-select" id="cx-purchase" name="purchase_method" required><option value="">Choose one</option><option>Cash</option><option>Pre-approved for a mortgage</option><option>Need to sell a current home first</option><option>Still exploring financing</option><option>Not buying, selling only</option></select></div>
+            <div class="form-group"><label class="form-label" for="cx-other">Do you have a home to sell?</label>
+              <select class="form-select" id="cx-other" name="other_homes"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure yet</option></select></div>
           </div>
           <div class="form-group"><label class="form-label" for="cx-times">Best days and times for a call</label><input class="form-input" id="cx-times" name="preferred_times" placeholder="e.g. Weekday evenings, Saturday morning"></div>
-          <div class="form-group"><label class="form-label" for="cx-msg">Anything we should know? <span style="opacity:.5;font-weight:400;">(optional)</span></label><textarea class="form-textarea" id="cx-msg" name="message" placeholder="What you're picturing, questions you have..."></textarea></div>
+          <div class="form-group"><label class="form-label" for="cx-msg">Anything we should know? <span style="opacity:.5;font-weight:400;">(optional)</span></label><textarea class="form-textarea" id="cx-msg" name="message" placeholder="What you're buying or selling, questions you have..."></textarea></div>
           <button type="submit" class="form-submit">Start the Conversation</button>
           <p class="form-note">We&rsquo;ll confirm a time within one business day.</p>
         </form>
