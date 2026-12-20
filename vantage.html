@@ -99,7 +99,7 @@
 
     /* ─── HERO ────────────────────────────────────── */
     .hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; display: flex; align-items: flex-end; }
-    .hero-bg { position: absolute; inset: 0; background-image: url('images/communities/peninsula-shores/15877-waters-edge/03-rear-exterior-dusk.jpg'); background-size: cover; background-position: center 55%; transform: scale(1.04); animation: heroZoom 14s ease forwards; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('images/communities/peninsula-shores/15877-waters-edge/ext-rear-wide.jpg'); background-size: cover; background-position: center 55%; transform: scale(1.04); animation: heroZoom 14s ease forwards; }
     @keyframes heroZoom { to { transform: scale(1); } }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,6,0.92) 0%, rgba(10,8,6,0.15) 55%, rgba(10,8,6,0.35) 100%); }
     .hero-content { position: relative; z-index: 2; padding: 0 64px 80px; width: 100%; display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: end; }
@@ -526,14 +526,14 @@
   <!-- ═══ PHOTO GALLERY ══════════════════════════════ -->
   <div class="gallery-section">
     <div class="gallery-main gallery-trigger" onclick="openLightbox(0)">
-      <img id="gallery-main-img" src="images/communities/peninsula-shores/15877-waters-edge/01-front-exterior.jpg" alt="The Vantage, 15877 Waters Edge Drive, front exterior with stone, board-and-batten and clerestory windows" decoding="async">
-      <div class="gallery-main-overlay">View All 20 Photos →</div>
+      <img id="gallery-main-img" src="images/communities/peninsula-shores/15877-waters-edge/ext-front-drive.jpg" alt="The Vantage, 15877 Waters Edge Drive, front exterior with stone, board-and-batten and clerestory windows" decoding="async">
+      <div class="gallery-main-overlay">View All 27 Photos →</div>
     </div>
     <div class="gallery-grid">
       <div class="gallery-thumb gallery-trigger" onclick="openLightbox(1)"><img src="images/communities/peninsula-shores/15877-waters-edge/02-great-room-bay-view-thumb.jpg" alt="Great room looking out to East Grand Traverse Bay" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(2)"><img src="images/communities/peninsula-shores/15877-waters-edge/03-rear-exterior-dusk-thumb.jpg" alt="Rear of the home at dusk with deck, walkout and fire pit" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(4)"><img src="images/communities/peninsula-shores/15877-waters-edge/05-dining-bay-view-thumb.jpg" alt="Dining area with a view of the bay" loading="lazy" decoding="async"></div>
-      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(13)"><img src="images/communities/peninsula-shores/15877-waters-edge/14-lower-level-walkout-thumb.jpg" alt="Finished walkout lower level" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(2)"><img src="images/communities/peninsula-shores/15877-waters-edge/ext-rear-thumb.jpg" alt="Rear of the home with deck, walkout patio and fire pit" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(5)"><img src="images/communities/peninsula-shores/15877-waters-edge/05-dining-bay-view-thumb.jpg" alt="Dining area with a view of the bay" loading="lazy" decoding="async"></div>
+      <div class="gallery-thumb gallery-trigger" onclick="openLightbox(14)"><img src="images/communities/peninsula-shores/15877-waters-edge/14-lower-level-walkout-thumb.jpg" alt="Finished walkout lower level" loading="lazy" decoding="async"></div>
     </div>
   </div>
 
@@ -782,9 +782,10 @@
 
     // Lightbox
     const galleryImages = [
-      'images/communities/peninsula-shores/15877-waters-edge/01-front-exterior.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-front-drive.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/02-great-room-bay-view.jpg',
-      'images/communities/peninsula-shores/15877-waters-edge/03-rear-exterior-dusk.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-rear.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-deck-bay-view.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/04-great-room-fireplace.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/05-dining-bay-view.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/06-dining-nook.jpg',
@@ -798,10 +799,16 @@
       'images/communities/peninsula-shores/15877-waters-edge/14-lower-level-walkout.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/15-lower-level-wet-bar.jpg',
       'images/communities/peninsula-shores/15877-waters-edge/16-mudroom.jpg',
-      'images/communities/peninsula-shores/15877-waters-edge/17-rear-deck-dusk.jpg',
-      'images/communities/peninsula-shores/15877-waters-edge/18-garage-dusk.jpg',
-      'images/communities/peninsula-shores/15877-waters-edge/19-garage.jpg',
-      'images/communities/peninsula-shores/15877-waters-edge/20-front-entry.jpg'
+      'images/communities/peninsula-shores/15877-waters-edge/ext-rear-wide.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-deck-dining.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-patio-fire-pit.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-patio-bay-view.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-yard-bay-view.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-aerial.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-front-wide.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-front-tree.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-garage.jpg',
+      'images/communities/peninsula-shores/15877-waters-edge/ext-front-entry.jpg'
     ];
     let currentIdx = 0;
 
