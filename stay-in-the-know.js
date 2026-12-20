@@ -128,7 +128,7 @@
   '.ogsk.is-property fieldset{display:none}' +
   '.ogsk-prop{display:block;margin:2px 0 12px;padding:12px 14px;background:var(--wm);border-left:2px solid var(--g);font-size:12px;font-weight:500;letter-spacing:.3px;color:var(--dk);line-height:1.5}' +
   '.ogsk-foot{flex:none;padding:14px 36px 16px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:14px;background:var(--bg)}' +
-  '.ogsk-foot .lm{height:30px;width:auto}.ogsk-foot .bk{height:17px;width:auto}' +
+  '.ogsk-foot .lm{height:24px;width:auto}.ogsk-foot .bk{height:17px;width:auto}' +
   '.ogsk-foot i{width:1px;height:18px;background:#cfc8bc}' +
   '.ogsk-pill{position:fixed;right:24px;bottom:24px;z-index:9990;min-height:52px;padding:0 22px 0 18px;border:1px solid rgba(184,168,138,.6);border-radius:30px;background:var(--dk);color:#fff;cursor:pointer;display:none;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-family:inherit;text-align:left;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}' +
   '.ogsk-pill.show{display:flex}.ogsk-pill.in{opacity:1;transform:none}' +
@@ -197,7 +197,7 @@
         '<a class="ogsk-cta" href="/experience.html#book">Rather talk now? Start a conversation →</a>' +
       '</div>' +
     '</div>' +
-    '<div class="ogsk-foot"><img class="lm" src="/images/logos/Live%20Traverse%20City%20Logo.png" alt="Live Traverse City"><i></i><img class="bk" src="/images/logos/Properties%20Christies%20Logo.png" alt="@properties REMI | Christie’s International Real Estate"></div>' +
+    '<div class="ogsk-foot"><img class="lm" src="/images/logos/Live%20Traverse%20City%20Logo%20-%20Navy.png" alt="Live Traverse City"><i></i><img class="bk" src="/images/logos/Properties%20Christies%20Logo.png" alt="@properties REMI | Christie’s International Real Estate"></div>' +
   '</div>';
 
   /* ---------- build ---------- */
