@@ -9,7 +9,7 @@
   var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   var SECTION = {
     'for-sale': 'homes', 'communities': 'homes', 'victoria-farms': 'homes', 'westacres': 'homes',
-    'peninsula-shores': 'homes', 'pinecliff': 'homes', 'brook-valley': 'homes', 'sell-land': 'homes',
+    'peninsula-shores': 'homes', 'pinecliffe': 'homes', 'brook-valley': 'homes', 'sell-land': 'homes',
     'vf19': 'homes', 'vf1179': 'homes',
     'experience': 'experience', 'our-work': 'work',
     'about': 'about', 'sales-partners': 'about', 'faq': 'about', 'contact': 'about'
