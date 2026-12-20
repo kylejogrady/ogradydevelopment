@@ -335,6 +335,30 @@
     .community-chip.on .cc-box svg { opacity:1; }
     .community-chip:focus-within { border-color:var(--gold,#b8a88a); }
     @media(max-width:560px){ .community-picker { grid-template-columns:1fr; } }
+    /* ─── GALLERY (Dec 2026 drone set) ─── */
+    .bv-gallery { padding: 0 0 112px; background: var(--bg); }
+    .bv-gallery-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+    .bg-top { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: clamp(420px, 46vw, 680px); }
+    .bg-item { position: relative; overflow: hidden; margin: 0; padding: 0; border: 0; background: #ddd8cf; cursor: zoom-in; display: block; width: 100%; height: 100%; }
+    .bg-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
+    .bg-item:hover img { transform: scale(1.04); }
+    .bg-main { grid-row: 1 / 3; }
+    .bg-count { position: absolute; right: 16px; bottom: 16px; font-family: var(--body); font-size: 8.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; background: rgba(17,16,16,0.6); padding: 8px 12px; backdrop-filter: blur(6px); }
+    @media (max-width: 768px) {
+      .bv-gallery { padding-bottom: 72px; }
+      .bg-top { grid-template-columns: 1fr 1fr; grid-template-rows: 62vw 34vw 34vw; height: auto; gap: 6px; }
+      .bg-main { grid-row: auto; grid-column: 1 / 3; }
+    }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(10,8,6,0.96); z-index: 3000; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 88vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 24px; right: 32px; font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); cursor: pointer; transition: color 0.3s; background: none; border: none; }
+    .lightbox-close:hover { color: #fff; }
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); width: 52px; height: 52px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.3s; }
+    .lightbox-nav:hover { border-color: var(--gold); color: var(--gold); }
+    .lightbox-prev { left: 24px; } .lightbox-next { right: 24px; }
+    .lightbox-counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: 3px; color: rgba(255,255,255,0.4); }
+    @media (max-width: 768px) { .lightbox-nav { width: 40px; height: 40px; } .lightbox-prev { left: 8px; } .lightbox-next { right: 8px; } }
   </style>
   <style id="og-footer-picker-css">
     .footer-signup { align-items:flex-start; }
@@ -493,7 +517,7 @@
   <!-- ═══ HERO ══════════════════════════════════════ -->
   <section class="hero">
     <div class="hero-img">
-      <img src="images/communities/brook-valley/brook-valley-hero.jpg" alt="Brook Valley — Long Lake Township" fetchpriority="high">
+      <img src="images/communities/brook-valley/brook-valley-hero.jpg" alt="Brook Valley from above — the new road winding up from the entrance, Long Lake Township" fetchpriority="high">
     </div>
     <div class="hero-panel">
       <div class="hero-eyebrow h-anim h-d1">Long Lake Township</div>
@@ -552,7 +576,7 @@
     <div class="wrap">
       <div class="about-grid">
         <div class="about-img fade-up">
-          <img src="images/communities/brook-valley/brook-valley-1.jpg" alt="Brook Valley — Long Lake Township" loading="lazy">
+          <img src="images/communities/brook-valley/brook-valley-1.jpg" alt="The Brook Valley cul-de-sac, surrounded by woods" loading="lazy">
         </div>
         <div class="about-text fade-up delay-2">
           <span class="t-label">The Community</span>
@@ -572,6 +596,23 @@
           </div>
           <a href="#" class="btn btn-dark" style="align-self:flex-start;" data-stay-in-the-know>Stay in the Know</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══════════════════════════════════ -->
+  <section class="bv-gallery" id="gallery">
+    <div class="wrap">
+      <div class="bv-gallery-head fade-up">
+        <div style="display:flex;flex-direction:column;gap:14px;"><span class="t-label">Gallery</span><p class="t-body" style="max-width:440px;">A closer look at the new road, the wooded homesites and the countryside around them. Tap any photo to view it full size.</p></div>
+        <h2 class="t-lg">Brook Valley From Above.</h2>
+      </div>
+      <div class="bg-top fade-up">
+        <button type="button" class="bg-item bg-main" onclick="openBvLightbox(0)" aria-label="Open photo: Brook Valley from above, with the new road winding through the homesites"><img src="images/communities/brook-valley/gallery/brook-valley-aerial-winding-road.jpg" alt="Brook Valley from above, with the new road winding through the homesites" loading="lazy" decoding="async"><span class="bg-count">View all 5 photos</span></button>
+        <button type="button" class="bg-item" onclick="openBvLightbox(1)" aria-label="Open photo: The new road from the entrance, with wooded edges on both sides"><img src="images/communities/brook-valley/gallery/brook-valley-aerial-entrance-thumb.jpg" alt="The new road from the entrance, with wooded edges on both sides" loading="lazy" decoding="async"></button>
+        <button type="button" class="bg-item" onclick="openBvLightbox(2)" aria-label="Open photo: The cul-de-sac, with lakes on the horizon"><img src="images/communities/brook-valley/gallery/brook-valley-aerial-cul-de-sac-thumb.jpg" alt="The cul-de-sac, with lakes on the horizon" loading="lazy" decoding="async"></button>
+        <button type="button" class="bg-item" onclick="openBvLightbox(3)" aria-label="Open photo: The Brook Valley entrance from above"><img src="images/communities/brook-valley/gallery/brook-valley-aerial-entrance-road-thumb.jpg" alt="The Brook Valley entrance from above" loading="lazy" decoding="async"></button>
+        <button type="button" class="bg-item" onclick="openBvLightbox(4)" aria-label="Open photo: The entrance from directly above"><img src="images/communities/brook-valley/gallery/brook-valley-overhead-entrance-thumb.jpg" alt="The entrance from directly above" loading="lazy" decoding="async"></button>
       </div>
     </div>
   </section>
@@ -814,6 +855,26 @@
     });
   })();
   </script>
+  <!-- ═══ GALLERY LIGHTBOX ═══ -->
+  <div class="lightbox" id="bv-lightbox" role="dialog" aria-modal="true" aria-label="Brook Valley photo gallery">
+    <button class="lightbox-close" onclick="closeBvLightbox()">Close ✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="bvLightboxNav(-1)" aria-label="Previous photo">&#8592;</button>
+    <img class="lightbox-img" id="bv-lightbox-img" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="bvLightboxNav(1)" aria-label="Next photo">&#8594;</button>
+    <div class="lightbox-counter" id="bv-lightbox-counter"></div>
+  </div>
+  <script>
+    var bvGallery = [['images/communities/brook-valley/gallery/brook-valley-aerial-winding-road.jpg', 'Brook Valley from above, with the new road winding through the homesites'],['images/communities/brook-valley/gallery/brook-valley-aerial-entrance.jpg', 'The new road from the entrance, with wooded edges on both sides'],['images/communities/brook-valley/gallery/brook-valley-aerial-cul-de-sac.jpg', 'The cul-de-sac, with lakes on the horizon'],['images/communities/brook-valley/gallery/brook-valley-aerial-entrance-road.jpg', 'The Brook Valley entrance from above'],['images/communities/brook-valley/gallery/brook-valley-overhead-entrance.jpg', 'The entrance from directly above']];
+    var bvIdx = 0;
+    function bvShow(){ var im=document.getElementById('bv-lightbox-img'); im.src=bvGallery[bvIdx][0]; im.alt=bvGallery[bvIdx][1]; document.getElementById('bv-lightbox-counter').textContent=(bvIdx+1)+' / '+bvGallery.length; }
+    function openBvLightbox(i){ bvIdx=i; bvShow(); document.getElementById('bv-lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeBvLightbox(){ document.getElementById('bv-lightbox').classList.remove('open'); document.body.style.overflow=''; }
+    function bvLightboxNav(d){ bvIdx=(bvIdx+d+bvGallery.length)%bvGallery.length; bvShow(); }
+    document.getElementById('bv-lightbox').addEventListener('click', function(e){ if(e.target===this) closeBvLightbox(); });
+    document.addEventListener('keydown', function(e){ if(!document.getElementById('bv-lightbox').classList.contains('open')) return; if(e.key==='Escape') closeBvLightbox(); if(e.key==='ArrowLeft') bvLightboxNav(-1); if(e.key==='ArrowRight') bvLightboxNav(1); });
+    (function(){ var x0=null, lb=document.getElementById('bv-lightbox'); lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true}); lb.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) bvLightboxNav(dx<0?1:-1); x0=null; }); })();
+  </script>
+
   <script src="/tracking.js" defer></script>
   <script src="/stay-in-the-know.js" defer></script>
   <script src="/just-listed.js" defer></script>
