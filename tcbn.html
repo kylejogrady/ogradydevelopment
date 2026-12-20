@@ -251,7 +251,6 @@
     .footer-signup .og-hp { position:absolute; left:-9999px; top:-9999px; }
     @media(max-width:768px){ .footer-signup-form { width:100%; } .footer-signup-form input[type=email]{ min-width:0; flex:1; } }
 </style>
-  <link rel="preload" as="image" href="images/our-work/bayview/bayview-1.jpg" fetchpriority="high">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow">
   <!-- Google Analytics -->
@@ -493,6 +492,26 @@
     .tcbn-fallback { text-align: center; padding: 48px 0; font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; }
     .tcbn-fallback a { color: var(--gold); }
     .tcbn-more { text-align: center; padding: 40px 0 8px; }
+    /* Welcome (text-only hero) */
+    .tcbn-welcome { background: var(--warm); padding: 184px 24px 120px; text-align: center; }
+    .tcbn-welcome-inner { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .tcbn-welcome-eyebrow { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
+    .tcbn-welcome-title { font-family: var(--display); font-size: clamp(50px, 7.4vw, 112px); font-weight: 300; line-height: 1.0; color: var(--dark); }
+    .tcbn-welcome-title em { font-style: italic; color: var(--gold); }
+    .tcbn-welcome-rule { width: 64px; height: 1px; background: var(--gold); margin: 38px 0 30px; }
+    .tcbn-welcome-desc { font-family: var(--body); font-size: 14.5px; font-weight: 300; line-height: 2; color: var(--text); max-width: 600px; margin-bottom: 40px; }
+    .tcbn-welcome-actions { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+    .tcbn-welcome-link { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dark); border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+    @media (max-width: 768px) { .tcbn-welcome { padding: 132px 20px 80px; } .tcbn-welcome-actions { flex-direction: column; gap: 22px; } .tcbn-welcome-actions .btn { width: 100%; } }
+    /* Live Traverse City call-out */
+    .tcbn-ltc { margin: 72px auto 0; max-width: 980px; background: #fff; border: 1px solid #e2ddd3; border-top: 3px solid var(--gold); padding: 64px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .tcbn-ltc-logo { width: 220px; max-width: 70%; height: auto; margin-bottom: 8px; }
+    .tcbn-ltc-title { font-family: var(--display); font-size: clamp(32px, 3.6vw, 50px); font-weight: 300; line-height: 1.1; color: var(--dark); }
+    .tcbn-ltc-title em { font-style: italic; color: var(--gold); }
+    .tcbn-ltc-desc { font-family: var(--body); font-size: 13.5px; font-weight: 300; line-height: 1.95; color: var(--text); max-width: 560px; }
+    .tcbn-ltc-btn { display: inline-block; margin-top: 14px; font-family: var(--body); font-size: 13px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; background: var(--gold); border: 1px solid var(--gold); padding: 24px 52px; transition: all 0.4s var(--ease); }
+    .tcbn-ltc-btn:hover { background: var(--dark); border-color: var(--dark); }
+    @media (max-width: 768px) { .tcbn-ltc { padding: 48px 22px; } .tcbn-ltc-btn { width: 100%; font-size: 11.5px; letter-spacing: 1.8px; padding: 22px 18px; line-height: 1.6; } }
     .tcbn-more a { font-family: var(--body); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
     @media (max-width: 900px) {
       .prop-card, .prop-card-wide { grid-template-columns: 1fr; grid-template-rows: 300px auto auto; height: auto; }
@@ -627,17 +646,16 @@
   </div>
 
 
-  <!-- ═══ HERO (TC Business News print ad landing page — hidden, not in nav or sitemap) ═══ -->
-  <section class="x-hero">
-    <img class="x-hero-bg" src="images/communities/victoria-farms/model-home/gallery/vf-model-photo-04.jpg" alt="A completed O'Grady home at Victoria Farms with open meadow and tree line behind it" fetchpriority="high">
-    <div class="x-hero-shade"></div>
-    <div class="x-hero-inner">
-      <div class="hero-eyebrow h-anim h-d1" style="color:var(--gold-lt);">Welcome, Business News Readers</div>
-      <h1 class="x-hero-title h-anim h-d2">New luxury homes<br><em>across Traverse City.</em></h1>
-      <p class="x-hero-desc h-anim h-d3">Designed, finished and built by one family since 1989. See what&rsquo;s available now, or start with a relaxed, 20-minute conversation with Kyle O&rsquo;Grady and one of our Sales Partners.</p>
-      <div class="x-hero-actions h-anim h-d4">
-        <a href="#book" class="btn btn-white">Start a Conversation</a>
-        <a href="#homes" class="x-hero-link">See Homes for Sale</a>
+  <!-- ═══ WELCOME (TC Business News print ad landing page — hidden, not in nav or sitemap) ═══ -->
+  <section class="tcbn-welcome">
+    <div class="tcbn-welcome-inner">
+      <div class="tcbn-welcome-eyebrow h-anim h-d1">Traverse City Business News</div>
+      <h1 class="tcbn-welcome-title h-anim h-d2">Welcome,<br><em>Business News Readers.</em></h1>
+      <div class="tcbn-welcome-rule h-anim h-d2"></div>
+      <p class="tcbn-welcome-desc h-anim h-d3">Thanks for stopping by. O&rsquo;Grady Development has been building in Michigan since 1989, creating new luxury homes and communities across Traverse City. See what&rsquo;s available now, or start with a relaxed, 20-minute conversation with Kyle O&rsquo;Grady and one of our Sales Partners.</p>
+      <div class="tcbn-welcome-actions h-anim h-d4">
+        <a href="#book" class="btn btn-dark">Start a Conversation</a>
+        <a href="#homes" class="tcbn-welcome-link">See Homes for Sale</a>
       </div>
     </div>
   </section>
@@ -655,8 +673,13 @@
         <div class="listings-grid" id="tcbn-homes">
           <div class="tcbn-fallback"><a href="for-sale.html">See every O&rsquo;Grady home for sale &rarr;</a></div>
         </div>
-        <div class="tcbn-more"><a href="for-sale.html">View all homes, including recently sold &rarr;</a></div>
-        <div class="tcbn-more" style="padding-top:18px;"><a href="sales-partners.html">View Live Traverse City Real Estate Team Listings &rarr;</a></div>
+        <div class="tcbn-ltc fade-up">
+          <img src="images/logos/Live Traverse City Logo.png" alt="Live Traverse City" class="tcbn-ltc-logo" loading="lazy" decoding="async">
+          <span class="t-label">Our Real Estate Team</span>
+          <h3 class="tcbn-ltc-title">Looking at more than<br><em>new construction?</em></h3>
+          <p class="tcbn-ltc-desc">Live Traverse City, the real estate team that serves O&rsquo;Grady buyers, can help you find the right home anywhere in Northern Michigan.</p>
+          <a href="https://www.livetraversecity.com/listing?searchId=xQKAH_27qjcr" target="_blank" rel="noopener" class="tcbn-ltc-btn">View Live Traverse City Real Estate Team Listings &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -895,9 +918,25 @@
         .then(function(html){
           var doc = new DOMParser().parseFromString(html, 'text/html');
           var cards = doc.querySelectorAll('#listings-grid .prop-card[data-status="available"]');
-          if (!cards.length) return;
+          // TCBN page: skip the two Victoria Farms spec homes, list The Vantage first,
+          // and show the Victoria Farms model home by its address.
+          var skip = ['vf19.html', 'vf1179.html'];
+          var list = Array.prototype.filter.call(cards, function(c){ return skip.indexOf(c.getAttribute('href')) === -1; });
+          list.sort(function(a, b){ return (b.getAttribute('href') === 'vantage.html') - (a.getAttribute('href') === 'vantage.html'); });
+          if (!list.length) return;
           grid.innerHTML = '';
-          cards.forEach(function(c){ grid.appendChild(document.importNode(c, true)); });
+          list.forEach(function(c){
+            var card = document.importNode(c, true);
+            if (card.getAttribute('href') === 'victoria-farms.html') {
+              var addr = card.querySelector('.prop-address');
+              if (addr) addr.innerHTML = '1198 Victoria Farms Drive<br><span style="font-family:var(--body);font-size:11px;font-weight:300;color:var(--text);">Victoria Farms &middot; East Bay Township, Traverse City MI</span>';
+              var desc = card.querySelector('.prop-desc');
+              if (desc) desc.innerHTML = 'Completed and for sale turn-key, with all of its furnishings and furniture included. Designed, finished and built by O&rsquo;Grady Development &mdash; bring your suitcase and move right in.';
+              var img = card.querySelector('.prop-card-img img');
+              if (img) img.alt = '1198 Victoria Farms Drive, a completed, fully furnished O\u2019Grady home';
+            }
+            grid.appendChild(card);
+          });
         })
         .catch(function(){ /* keep the fallback link */ });
     })();
