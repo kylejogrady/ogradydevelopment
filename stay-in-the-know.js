@@ -46,7 +46,12 @@
     'victoria-farms': 'Victoria Farms',
     'peninsula-shores': 'Peninsula Shores',
     'brook-valley': 'Brook Valley',
-    'westacres': 'Westacres'
+    'westacres': 'Westacres',
+    'pinecliffe': 'Pinecliffe',
+    'vantage': 'Peninsula Shores',
+    'vf19': 'Victoria Farms',
+    'vf1179': 'Victoria Farms',
+    'jackson-residence': 'Jackson Residence (Elk Lake)'
   };
 
   /* ---------- helpers ---------- */
