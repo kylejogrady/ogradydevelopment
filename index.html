@@ -657,6 +657,8 @@
     .nb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .nb-card.nb-feature { grid-column: span 2; grid-row: span 2; }
     .nb-feature .nb-img { aspect-ratio: auto; flex: 1; min-height: 380px; }
+    .nb-card.nb-wide { grid-column: span 2; }
+    .nb-wide .nb-img { aspect-ratio: 8/3; }
     .nb-feature .nb-body { padding: 26px 30px 30px; }
     .nb-feature .nb-name { font-size: 38px; }
     .nb-feature .nb-meta { font-size: 13px; }
@@ -673,7 +675,7 @@
     .nb-more { margin-top: 8px; font-family: var(--body); font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
     .nb-foot { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 36px; }
     @media (max-width: 1100px) { .nb-grid { grid-template-columns: 1fr 1fr; } .nb-card.nb-feature { grid-row: auto; } .nb-feature .nb-img { aspect-ratio: 16/9; flex: none; min-height: 0; } .nb-head { grid-template-columns: 1fr; gap: 20px; } }
-    @media (max-width: 600px) { .nb-grid { grid-template-columns: 1fr; } .nb-card.nb-feature { grid-column: auto; } .nb-feature .nb-img { aspect-ratio: 4/3; } .nb-feature .nb-name { font-size: 30px; } .nb-section { padding: 72px 0; } }
+    @media (max-width: 600px) { .nb-grid { grid-template-columns: 1fr; } .nb-card.nb-feature, .nb-card.nb-wide { grid-column: auto; } .nb-feature .nb-img, .nb-wide .nb-img { aspect-ratio: 4/3; } .nb-feature .nb-name { font-size: 30px; } .nb-section { padding: 72px 0; } }
 
     /* ─── MODEL HOME VIDEO ───────────────────────── */
     .vt-band { background: var(--dark); color: #fff; padding: 104px 0; }
@@ -1320,7 +1322,6 @@
           <div class="nav-col"><div class="nav-col-label">Find a Home</div>
             <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
             <a href="vantage.html">The Vantage<small>Bay views at Peninsula Shores</small></a>
-            <a href="jackson-residence.html">Jackson Residence<small>New construction on Elk Lake</small></a>
             <a href="sold-homes.html">Recently Sold<small>A look at homes we&rsquo;ve sold</small></a>
             <a href="communities.html">All Communities<small>See them all on the map</small></a>
             <a href="sell-land.html">Sell Your Land<small>We buy land</small></a>
@@ -1369,7 +1370,6 @@
           <div class="mm-sub-label">Find a Home</div>
           <a href="for-sale.html">Homes for Sale<small>Every O&rsquo;Grady home available now</small></a>
           <a href="vantage.html">The Vantage<small>Bay views at Peninsula Shores</small></a>
-          <a href="jackson-residence.html">Jackson Residence<small>New construction on Elk Lake</small></a>
           <a href="sold-homes.html">Recently Sold<small>A look at homes we&rsquo;ve sold</small></a>
           <a href="communities.html">All Communities<small>See them all on the map</small></a>
           <a href="sell-land.html">Sell Your Land<small>We buy land</small></a>
@@ -1434,21 +1434,17 @@
           <div class="nb-img" style="background-image:url('images/communities/main-community-images/victoria-farms-community.jpg')"></div>
           <div class="nb-body"><div class="nb-place">East Bay Township</div><div class="nb-name">Victoria Farms</div><div class="nb-meta">Rolling countryside about 15 minutes from downtown Traverse City. Tour the model home and see O&rsquo;Grady craftsmanship in person.</div><span class="nb-more">Explore Victoria Farms &rarr;</span></div>
         </a>
-        <a href="westacres.html" class="nb-card fade-up delay-1">
-          <div class="nb-img" style="background-image:url('images/communities/main-community-images/westacres-community.jpg')"></div>
-          <div class="nb-body"><div class="nb-place">Long Lake Township</div><div class="nb-name">Westacres</div><div class="nb-meta">New homes on 2.5 to 3 acres on the west side of Traverse City.</div><span class="nb-more">Explore Westacres &rarr;</span></div>
-        </a>
-        <a href="peninsula-shores.html" class="nb-card fade-up delay-2">
+        <a href="peninsula-shores.html" class="nb-card nb-wide fade-up delay-1">
           <div class="nb-img" style="background-image:url('images/communities/main-community-images/peninsula-shores.jpg')"></div>
           <div class="nb-body"><div class="nb-place">Old Mission Peninsula</div><div class="nb-name">Peninsula Shores</div><div class="nb-meta">A private, gated community on East Grand Traverse Bay.</div><span class="nb-more">Explore Peninsula Shores &rarr;</span></div>
+        </a>
+        <a href="westacres.html" class="nb-card fade-up delay-2">
+          <div class="nb-img" style="background-image:url('images/communities/main-community-images/westacres-community.jpg')"></div>
+          <div class="nb-body"><div class="nb-place">Long Lake Township</div><div class="nb-name">Westacres</div><div class="nb-meta">New homes on 2.5 to 3 acres on the west side of Traverse City.</div><span class="nb-more">Explore Westacres &rarr;</span></div>
         </a>
         <a href="brook-valley.html" class="nb-card fade-up delay-3">
           <div class="nb-img" style="background-image:url('images/communities/main-community-images/brook-valley.jpg')"></div>
           <div class="nb-body"><div class="nb-place">Long Lake Township</div><div class="nb-name">Brook Valley</div><div class="nb-meta">Wooded half-acre homesites, just 4 miles from downtown.</div><span class="nb-more">Explore Brook Valley &rarr;</span></div>
-        </a>
-        <a href="jackson-residence.html" class="nb-card fade-up delay-3">
-          <div class="nb-img" style="background-image:url('images/jackson-residence/jackson-front-card.jpg')"></div>
-          <div class="nb-body"><div class="nb-place">Elk Lake &middot; Elk Rapids</div><div class="nb-name">Jackson Residence</div><div class="nb-meta">A new lakefront home with private frontage on Elk Lake.</div><span class="nb-more">View the Jackson Residence &rarr;</span></div>
         </a>
         </div>
       <div class="nb-foot fade-up"><a href="for-sale.html" class="comm-link-text">See all homes</a><a href="communities.html" class="comm-link-text">Explore our communities</a></div>
@@ -1499,14 +1495,13 @@
       <div class="map-copy">
         <div class="fade-up" style="display:flex;align-items:center;gap:14px;"><div class="rule"></div><span class="t-label">Where We Build</span></div>
         <h2 class="t-lg fade-up delay-1">Find Your Place<br><em>in Northern Michigan.</em></h2>
-        <p class="map-lede fade-up delay-2">More than 550 homes built since 1989. Today our homes reach from Elk Lake and Old Mission Peninsula to the west side of Traverse City, and every one of them is built by O&rsquo;Grady.</p>
+        <p class="map-lede fade-up delay-2">More than 550 homes built since 1989. Today our homes reach from Old Mission Peninsula to the west side of Traverse City, and every one of them is built by O&rsquo;Grady.</p>
         <ol class="map-list fade-up delay-2">
           <li><button type="button" data-pin="0"><span class="map-n">1</span><span><b>Peninsula Shores</b>Old Mission Peninsula</span></button></li>
           <li><button type="button" data-pin="1"><span class="map-n">2</span><span><b>Victoria Farms</b>East Bay Township</span></button></li>
           <li><button type="button" data-pin="2"><span class="map-n">3</span><span><b>Westacres</b>Long Lake Township</span></button></li>
           <li><button type="button" data-pin="3"><span class="map-n">4</span><span><b>Brook Valley</b>Long Lake Township</span></button></li>
           <li><button type="button" data-pin="4"><span class="map-n">5</span><span><b>Pinecliffe</b>Garfield Township</span></button></li>
-          <li><button type="button" data-pin="5"><span class="map-n">6</span><span><b>Jackson Residence</b>Elk Lake &middot; Elk Rapids</span></button></li>
         </ol>
       </div>
       <div class="map-frame fade-up delay-1"><div id="odc-map" role="region" aria-label="Map of O'Grady Development communities and homes in Northern Michigan"></div></div>
@@ -1863,8 +1858,7 @@
         { n:'Victoria Farms', place:'East Bay Township', lat:44.675650, lng:-85.556676, url:'victoria-farms.html', img:'images/communities/main-community-images/victoria-farms-community.jpg' },
         { n:'Westacres', place:'Long Lake Township', lat:44.774465, lng:-85.762379, url:'westacres.html', img:'images/communities/main-community-images/westacres-community.jpg' },
         { n:'Brook Valley', place:'Long Lake Township', lat:44.759304, lng:-85.701511, url:'brook-valley.html', img:'images/communities/main-community-images/brook-valley.jpg' },
-        { n:'Pinecliffe', place:'Garfield Township', lat:44.734749, lng:-85.628854, url:'pinecliffe.html', img:'images/communities/pinecliffe/pinecliffe-card.jpg' },
-        { n:'Jackson Residence', place:'Elk Lake \u00b7 Elk Rapids', lat:44.8838, lng:-85.3990, url:'jackson-residence.html', img:'images/jackson-residence/jackson-front-card.jpg', cta:'View home' }
+        { n:'Pinecliffe', place:'Garfield Township', lat:44.734749, lng:-85.628854, url:'pinecliffe.html', img:'images/communities/pinecliffe/pinecliffe-card.jpg' }
       ];
       var buttons = document.querySelectorAll('.map-list button'), markers = [], map;
       function load(cb){

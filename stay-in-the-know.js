@@ -50,8 +50,7 @@
     'pinecliffe': 'Pinecliffe',
     'vantage': 'Peninsula Shores',
     'vf19': 'Victoria Farms',
-    'vf1179': 'Victoria Farms',
-    'jackson-residence': 'Jackson Residence (Elk Lake)'
+    'vf1179': 'Victoria Farms'
   };
 
   /* ---------- helpers ---------- */
